@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-02T04:26:43Z",
+ "updated": "2026-12-02T14:31:38Z",
  "prices": {
   "GB00BVPLDL62": {
-   "price": 108.94,
+   "price": 109.73,
    "currency": "GBP",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "symbol": "GB00BVPLDL62:GBP",
    "name": "Vanguard LifeStrategy Global 100% Equity Fund A GBP Accumulation",
    "source": "FT"
   },
   "IE00BFMXXD54": {
-   "price": 110.18,
+   "price": 110.32,
    "currency": "GBP",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "symbol": "VUAG:LSE:GBP",
    "name": "Vanguard S&P 500 UCITS ETF USD Accumulation",
    "source": "FT"
