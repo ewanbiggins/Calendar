@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16T02:56:03Z",
+ "updated": "2026-12-16T08:06:41Z",
  "prices": {
   "GB00BVPLDL62": {
-   "price": 105.82,
+   "price": 104.65,
    "currency": "GBP",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "symbol": "GB00BVPLDL62:GBP",
    "name": "Vanguard LifeStrategy Global 100% Equity Fund A GBP Accumulation",
    "source": "FT"
