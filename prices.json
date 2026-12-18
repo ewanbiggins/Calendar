@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:50:38Z",
+ "updated": "2026-12-18T21:14:42Z",
  "prices": {
   "GB00BVPLDL62": {
    "price": 108.62,
@@ -10,7 +10,7 @@
    "source": "FT"
   },
   "IE00BFMXXD54": {
-   "price": 108.8,
+   "price": 110.68,
    "currency": "GBP",
    "date": "2026-12-18",
    "symbol": "VUAG:LSE:GBP",
