@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:13:59Z",
+ "updated": "2026-12-21T23:42:25Z",
  "prices": {
   "GB00BVPLDL62": {
    "price": 109.7,
@@ -10,9 +10,9 @@
    "source": "FT"
   },
   "IE00BFMXXD54": {
-   "price": 110.68,
+   "price": 111.28,
    "currency": "GBP",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "symbol": "VUAG:LSE:GBP",
    "name": "Vanguard S&P 500 UCITS ETF USD Accumulation",
    "source": "FT"
