@@ -5950,6 +5950,7 @@ async function importInbox(){
       evs.sort((a,b)=> (autoParseTime(a.d) || 0) - (autoParseTime(b.d) || 0));
       let evGo = null; const EV_GO = {'away':'calendar', 'trip-start':'mileage', 'trip-end':'mileage', 'sleep-off':'sleep', 'work-open':'summary', 'work-close':'workclose'};
       for(const ev of evs){ try{ const msg = await autoHandleEvent(ev); if(msg){ evMsgs.push(msg); if(!evGo) evGo = EV_GO[String(ev.m).slice(3).trim().toLowerCase()] || null; } }catch(e){ console.error('signal failed', e); } }
+      await runIntent();
       if(document.getElementById('view-settings').classList.contains('active')) renderAutoSetup();
       if(document.getElementById('view-mileage').classList.contains('active')) renderMileageTab();
       if(document.getElementById('view-summary').classList.contains('active')) renderSummary();
@@ -7825,12 +7826,25 @@ async function autoTripEnd(lat, lon, t, hasLoc){
   autoResolveDraft(dr);                                              // names and distance fill in as they arrive
   return 'A drive was saved as a draft in Mileage.';
 }
+// a widget button that needs typing: the widget cannot open this app, so it leaves a note and the app opens the right form when you next open it
+async function runIntent(){
+  const it = autoMeta.intent; if(!it) return;
+  autoMeta.intent = null; await autoSaveMeta();
+  if(Date.now() - it.t > 6*3600000) return;
+  const focus = id=> setTimeout(()=>{ const el = document.getElementById(id); if(el){ try{ el.scrollIntoView({block:'center'}); el.focus(); }catch(e){} } }, 450);
+  if(it.k === 'todo'){ goToView('todo'); focus('input-newtodo'); }
+  else if(it.k === 'expense'){ goToView('expenses'); focus('expenseAmountInput'); }
+  else if(it.k === 'journey'){ goToView('mileage'); setTimeout(()=>{ const tg = document.getElementById('mileageLogToggle'); if(tg && tg.getAttribute('aria-expanded') !== 'true') tg.click(); focus('mileageFromInput'); }, 450); }
+  else if(it.k === 'gym'){ goToView('gym'); setTimeout(()=>{ const b = document.getElementById('gymStartBtn'); if(b && !b.hidden) b.click(); }, 500); }
+  logActivity('Opened '+({todo:'add a to-do', expense:'add an expense', journey:'add a journey', gym:'start a workout'})[it.k]+' (from the widget).');
+}
 async function autoHandleEvent(d){
   const ev = String(d.m).slice(3).trim().toLowerCase();
   const t = autoParseTime(d.d), lat = parseFloat(d.a), lon = parseFloat(d.c);
   const hasLoc = isFinite(lat) && isFinite(lon) && !(lat === 0 && lon === 0);
   autoMeta.seen = Object.assign({}, autoMeta.seen, {[ev]: t || Date.now()});
   await autoSaveMeta();
+  if(ev === 'wopen-todo' || ev === 'wopen-expense' || ev === 'wopen-journey' || ev === 'wopen-gym'){ autoMeta.intent = {k:ev.slice(6), t:t || Date.now()}; await autoSaveMeta(); return null; }
   if(ev === 'wclock-in'){
     if(clockInState) return null;
     const when = t || Date.now(), day = fmt(new Date(when)), ts = autoHM(when);
