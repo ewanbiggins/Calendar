@@ -1039,6 +1039,62 @@ body.dark{--away-line:#6E5126;--home-line:#2F4C7A;}
 .tr-stats div{display:flex;flex-direction:column;gap:1px;min-width:0;}
 .tr-stats b{font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .tr-stats span{font-size:11px;color:var(--ink-soft);}
+.trx{margin:2px 0 0;}
+.trx-chips{margin:0 0 8px !important;}
+.trx-sub{margin:8px 0 0 !important;}
+.trx-pg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12.5px;}
+.trx-pg b{font-weight:600;text-align:center;flex:1;}
+.trx-pg .trx-rg{min-width:44px;min-height:44px;font-size:20px;line-height:1;}
+.trx-ranges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;}
+.trx-rg{position:relative;min-height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;}
+.trx-rg::after{content:"";position:absolute;inset:-4px -2px;}
+.trx-rg.active{background:var(--fill);color:var(--fill-text);border-color:transparent;}
+.trx-read{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-height:32px;margin:2px 0 4px;}
+.trx-read b{font-size:21px;font-weight:800;letter-spacing:-.025em;}
+.trx-read span{font-size:12px;color:var(--ink-soft);}
+.trx-read em{font-style:normal;font-size:11.5px;color:var(--ink-soft);margin-left:auto;}
+.trx-svg{display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.trx-grid{stroke:var(--line);stroke-width:1;}
+.trx-ax{font-size:10px;fill:var(--ink-soft);}
+.trx-mm{font-size:10px;font-weight:700;fill:var(--ink);}
+.trx-bar{fill:var(--home);opacity:.5;}
+.trx-bar.sel{opacity:1;}
+.trx-bar.neg{fill:var(--danger);}
+.trx-avg{stroke:var(--ink-soft);stroke-dasharray:4 3;stroke-width:1;opacity:.8;}
+.trx-prev{stroke:var(--ink);stroke-width:2;opacity:.5;}
+.trx-zero{stroke:var(--ink-soft);stroke-width:1;}
+.trx-ref{stroke:var(--ink-soft);stroke-dasharray:2 3;stroke-width:1;}
+.trx-line{fill:none;stroke:var(--home);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;}
+.trx-area{fill:var(--home);opacity:.12;}
+.trx-cline{fill:none;stroke:var(--ink-soft);stroke-width:1.6;stroke-dasharray:5 4;}
+.trx-dot{fill:var(--surface);stroke:var(--home);stroke-width:1.8;}
+.trx-dot.sel{fill:var(--home);}
+.trx-cross{stroke:var(--ink);stroke-width:1;opacity:.35;}
+.trx-note{margin:6px 0 0;}
+.trx-stats{margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr)) !important;}
+.trx-wd{font-size:9.5px;color:var(--ink-soft);display:flex;align-items:center;}
+.trx-heatwrap{overflow-x:auto;padding:4px 0;}
+.trx-heat{display:grid;gap:3px;}
+.trx-cell{position:relative;border:0;padding:0;border-radius:3px;background:var(--surface-2);min-width:0;}
+.trx-heat .trx-cell{width:var(--cell);height:var(--cell);}
+.trx-heat .trx-cell::after{content:"";position:absolute;inset:-2px;}
+.trx-cell.l1{background:color-mix(in srgb,var(--home) 28%,var(--surface-2));}
+.trx-cell.l2{background:color-mix(in srgb,var(--home) 52%,var(--surface-2));}
+.trx-cell.l3{background:color-mix(in srgb,var(--home) 76%,var(--surface-2));}
+.trx-cell.l4{background:var(--home);}
+.trx-cell.sel{outline:2px solid var(--ink);outline-offset:1px;}
+.trx-cell.today{box-shadow:inset 0 0 0 1.5px var(--ink-soft);}
+.trx-hl{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:10.5px;color:var(--ink-soft);}
+.trx-hl .trx-cell{display:inline-block;width:11px;height:11px;}
+.trx-rank{display:flex;flex-direction:column;}
+.trx-rk{display:grid;grid-template-columns:minmax(64px,30%) 1fr auto 34px;gap:8px;align-items:center;min-height:38px;border-bottom:1px solid var(--line);font-size:12.5px;}
+.trx-rk:last-child{border-bottom:0;}
+.trx-rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.trx-rb{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;}
+.trx-rb i{display:block;height:100%;border-radius:5px;background:var(--home);}
+.trx-rk b{font-size:12.5px;font-weight:700;}
+.trx-rk em{font-style:normal;font-size:11px;color:var(--ink-soft);text-align:right;}
+
 .tr-none{font-size:12.5px;color:var(--ink-soft);padding:2px 0 6px;}
 
 /* ---------- guides: one accordion style, titles and status on every row ---------- */
@@ -1389,8 +1445,8 @@ body[data-view="trends"] #view-trends.active{flex:1 1 auto;min-height:0;display:
 .nav-ind.drag{transition:none;}
 
 /* ---------- Home: header buttons ---------- */
-#trendsTopBtn,#settingsTopBtn{display:none;}
-body[data-view="summary"] #trendsTopBtn,body[data-view="summary"] #settingsTopBtn,body.has-trends #trendsTopBtn{display:inline-flex;}
+#trendsTopBtn,#settingsTopBtn,#notifTopBtn{display:none;}
+body[data-view="summary"] #trendsTopBtn,body[data-view="summary"] #settingsTopBtn,body[data-view="summary"] #notifTopBtn,body.has-trends #trendsTopBtn{display:inline-flex;}
 .top .round-btn{flex:none;}
 @media (max-width:389px){ body[data-view="summary"] .top-date{display:none;} }
 /* the strip beside the camera / status bar is always solid, so nothing scrolls through it */
@@ -1504,6 +1560,7 @@ input[type="time"]::-webkit-calendar-picker-indicator,input[type="date"]::-webki
     <h1 id="screenTitle">Home Base</h1>
     <span class="top-date" id="todayLabel"></span>
     <button class="round-btn" id="moneyEyeBtn" title="Hide portfolio" aria-label="Hide portfolio" aria-pressed="false"></button>
+    <button class="round-btn" id="notifTopBtn" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
     <button class="round-btn" id="trendsTopBtn" title="Trends" aria-label="Trends"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-4"/><path d="M12 16V8"/><path d="M16 16v-7"/></svg></button>
     <button class="round-btn" id="settingsTopBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
@@ -2127,20 +2184,39 @@ async function loadKey(key, fallback){
     return fitSaved(JSON.parse(raw), fallback);
   }catch(e){ return fallback; }
 }
+// Inside Claude's preview, saves go through a rate-limited store. Writes are merged per key (only the latest value is sent),
+// sent one at a time with a short gap, and retried with a growing wait if the limit is hit.
+const csPending = {}; let csChain = Promise.resolve(), csTimer = null;
+const csSleep = ms=> new Promise(r=> setTimeout(r, ms));
+function claudeSaveQueued(key, value){
+  return new Promise(resolve=>{
+    const prev = csPending[key]; csPending[key] = {value, waiters:(prev ? prev.waiters : []).concat(resolve)};
+    if(!csTimer) csTimer = setTimeout(csFlush, 400);
+  });
+}
+function csFlush(){
+  csTimer = null;
+  const batch = Object.keys(csPending).map(k=> [k, csPending[k]]); Object.keys(csPending).forEach(k=>{ delete csPending[k]; });
+  csChain = csChain.then(async ()=>{
+    for(const [k, p] of batch){
+      let ok = false;
+      for(let a = 1; a <= 6 && !ok; a++){
+        try{ ok = !!(await window.storage.set(k, JSON.stringify(p.value), false)); }catch(e){ ok = false; }
+        if(!ok) await csSleep(1500*a);
+      }
+      if(ok) pushToCloud(k, p.value); else showToast('Could not save "'+k+'" \u2014 reload and try again.');
+      p.waiters.forEach(r=> r());
+      await csSleep(300);
+    }
+  });
+}
 async function saveKey(key, value, attempt){
   attempt = attempt || 1;
   try{
-    if(hasClaudeStorage()){
-      const res = await window.storage.set(key, JSON.stringify(value), false);
-      if(!res){
-        if(attempt < 4){ await new Promise(r=>setTimeout(r, 350*attempt)); return saveKey(key, value, attempt+1); }
-        showToast('Could not save "'+key+'" — check your connection and try again.');
-      }
-      pushToCloud(key, value);
-      return;
-    }
+    if(hasClaudeStorage()) return claudeSaveQueued(key, value);
     localStorage.setItem('homebase:'+key, JSON.stringify(value));
     pushToCloud(key, value);
+    if(WS_TRIGGER[key]) wsSchedule();
   }catch(e){
     if(attempt < 4){ await new Promise(r=>setTimeout(r, 350*attempt)); return saveKey(key, value, attempt+1); }
     console.error('storage save failed', key, e);
@@ -2148,8 +2224,33 @@ async function saveKey(key, value, attempt){
   }
 }
 
+// ---------- widget summary: the few numbers the Home Screen widget shows, worked out by the app itself so they always match it ----------
+const WS_TRIGGER = {'activity-log':0,'spend-txns':1,'fin-owed':1,'fin-dd':1,'fin-income':1,'fin-in':1,'spend-cats':1,'mileage-trips':1,'mileage-drafts':1,'clock-in-state':1,'calendar-data':1,'fin-settings':1,'fin-holdings':1};
+let wsTimer = null, wsLast = '', widgetSummary = null, activityLog = [];
+function logActivity(msg, go){ try{ msg = String(msg || '').trim(); if(!msg) return; activityLog.push({t:Date.now(), m:msg.slice(0, 160), go:go || ''}); if(activityLog.length > 40) activityLog = activityLog.slice(-40); saveKey('activity-log', activityLog); wsSchedule(); }catch(e){} }
+function openNotificationsSheet(){
+  openSheet('Notifications');
+  const rows = activityLog.slice().reverse();
+  const when = t=>{ const d = new Date(t), m = Math.round((Date.now() - t)/60000); return m < 1 ? 'Just now' : m < 60 ? m+' min ago' : fmt(d) === todayStr() ? 'Today '+pad(d.getHours())+':'+pad(d.getMinutes()) : shortDate(fmt(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
+  document.getElementById('sheetBody').innerHTML = rows.length ? rows.map(r=> '<div class="set-row" style="cursor:default;"><span style="min-width:0;"><b style="font-weight:600;">'+escapeHtml(r.m)+'</b><span class="stat-sub" style="display:block;margin:2px 0 0;">'+when(r.t)+'</span></span></div>').join('')+'<button type="button" class="btn secondary block" id="notifClear" style="margin-top:10px;">Clear</button>' : '<div class="stat-sub">Nothing yet. Drives, clock-ins, payments and widget taps will show up here.</div>';
+  const c = document.getElementById('notifClear'); if(c) c.addEventListener('click', async ()=>{ activityLog = []; await saveKey('activity-log', activityLog); closeSheet(); wsSchedule(); });
+}
+function wsSchedule(){ clearTimeout(wsTimer); wsTimer = setTimeout(wsPush, 2500); }
+async function wsPush(){
+  try{
+    const today = todayStr(), ym = finCurKey(), mp = finMonthPlan(ym), wk = mondayOf(today), mo = today.slice(0,7);
+    const miles = (from, cat)=> Math.round(mileageTrips.filter(t=> t.date && t.date >= from && t.date <= today && (!cat || (t.category === 'business') === (cat === 'b'))).reduce((a, t)=> a + (t.miles || 0), 0)*10)/10;
+    const acct = (typeof finAccount === 'function') ? finAccount() : null;
+    const o = {at:Date.now(), period:finPeriodLabel(ym), spent:mp.spentAll, out:mp.out, income:mp.income, left:mp.left, budget:mp.budget, owed:finOwedUnpaid(), acct:acct ? acct.value : null,
+      miWk:miles(wk), miMo:miles(mo+'-01'), bizMo:miles(mo+'-01','b'), drafts:mileageDrafts.length, dl:mileageDrafts.slice(0, 3).map(d=> ({i:String(d.id), l:(d.from && d.from.text ? mileageShortPlace(d.from.text) : '?')+' \u2192 '+(d.to && d.to.text ? mileageShortPlace(d.to.text) : '?'), mi:d.miles > 0 ? Math.round(d.miles*10)/10 : 0})), recent:activityLog.slice(-4).reverse().map(a=> ({t:a.t, m:a.m})), clock:clockInState ? {d:clockInState.date, s:clockInState.start} : null};
+    const sig = JSON.stringify({...o, at:0}); if(sig === wsLast) return; wsLast = sig;
+    widgetSummary = o; await saveKey('widget-summary', o);
+  }catch(e){ console.warn('widget summary', e); }
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') wsPush(); });
+
 // ---------- cloud sync ----------
-const SYNC_KEYS = ['calendar-data','tag-defs','rent-meta','rent-history','todos','toil-payouts','toil-adjustment','mileage-trips','mileage-favorites','expenses','travel-places','travel-countries','van-odometer','gym-log','gym-custom','gym-bw','gym-bw-asked','spend-txns','fin-in','spend-cats','spend-rules','spend-meta','fin-holdings','fin-dd','fin-income','fin-owed','fin-people','fin-settings','auto-meta','mileage-drafts','sleep-log','clock-in-state','dark-mode','rent-rate-home','rent-rate-away','gym-targets'];
+const SYNC_KEYS = ['widget-summary','activity-log','calendar-data','tag-defs','rent-meta','rent-history','todos','toil-payouts','toil-adjustment','mileage-trips','mileage-favorites','expenses','travel-places','travel-countries','van-odometer','gym-log','gym-custom','gym-bw','gym-bw-asked','spend-txns','fin-in','spend-cats','spend-rules','spend-meta','fin-holdings','fin-dd','fin-income','fin-owed','fin-people','fin-settings','auto-meta','mileage-drafts','sleep-log','clock-in-state','dark-mode','rent-rate-home','rent-rate-away','gym-targets'];
 let firebaseApp = null, firestoreDb = null, firestoreDoc = null, syncUnsub = null;
 let syncEnabled = false, syncFailed = false, syncStatusText = '', lastSyncToast = 0;
 function notifySyncFail(){
@@ -2168,6 +2269,8 @@ function syncSaveBase(){ clearTimeout(syncBaseT); syncBaseT = setTimeout(()=>{ t
 function syncRefreshSoon(){ clearTimeout(syncRefreshT); syncRefreshT = setTimeout(()=>{ refreshAllViews(); }, 60); }
 function syncLocalValue(key){
   switch(key){
+    case 'activity-log': return activityLog;
+    case 'widget-summary': return widgetSummary;
     case 'calendar-data': return calendarData; case 'tag-defs': return tagDefs; case 'rent-meta': return rentMeta; case 'rent-history': return rentHistory;
     case 'todos': return todos; case 'toil-payouts': return toilPayouts; case 'toil-adjustment': return toilAdjustment; case 'mileage-trips': return mileageTrips;
     case 'mileage-favorites': return mileageFavorites; case 'expenses': return expenses; case 'travel-places': return travelPlaces; case 'travel-countries': return travelCountries;
@@ -2310,6 +2413,8 @@ function setSyncStatus(text){
 }
 async function applyRemoteValue(key, value){
   switch(key){
+    case 'activity-log': activityLog = value || []; break;
+    case 'widget-summary': widgetSummary = value; break;
     case 'calendar-data': calendarData = value; break;
     case 'tag-defs': tagDefs = value; break;
     case 'rent-meta': rentMeta = value; break;
@@ -2450,6 +2555,7 @@ async function connectSync(config, isInitialSetup){
     }else{
       const initial = {};
       const currentValues = {
+        'widget-summary':widgetSummary, 'activity-log':activityLog,
         'calendar-data':calendarData,'tag-defs':tagDefs,'rent-meta':rentMeta,'rent-history':rentHistory,
         'todos':todos,'toil-payouts':toilPayouts,'toil-adjustment':toilAdjustment,'mileage-trips':mileageTrips,
         'mileage-favorites':mileageFavorites,'expenses':expenses,'fin-in':finIn,'travel-places':travelPlaces,'travel-countries':travelCountries,'van-odometer':vanOdometer,'gym-log':gymLog,'gym-custom':gymCustom,'gym-bw':gymBw,'gym-bw-asked':gymBwAsked,'spend-txns':spendTxns,'spend-cats':spendCats,'spend-rules':spendRules,'spend-meta':spendMeta,'fin-holdings':finHoldings,'fin-dd':finDD,'fin-income':finIncome,'fin-owed':finOwed,'fin-people':finPeople,'fin-settings':finSettings,'auto-meta':autoMeta,'mileage-drafts':mileageDrafts,'sleep-log':sleepLog,'clock-in-state':clockInState,
@@ -2623,6 +2729,7 @@ async function init(){
   mileageDrafts = await loadKey('mileage-drafts', []);
   vanRoutes = await loadKey('van-routes', {});
   sleepLog = await loadKey('sleep-log', []);
+  activityLog = await loadKey('activity-log', []); widgetSummary = await loadKey('widget-summary', null);
   try{ await spendMigrate(); }catch(e){ console.error('Category tidy-up skipped:', e); }
   try{ await spendMigrate3(); }catch(e){ console.error('Category tidy-up skipped:', e); }
   }catch(err){ console.error('Some saved data could not be read, carrying on:', err); }
@@ -2755,6 +2862,7 @@ function setupTabs(){
     goToView(lastMainView || 'summary', 'back');
   });
   document.getElementById('settingsTopBtn').addEventListener('click', ()=> goToView('settings'));
+  document.getElementById('notifTopBtn').addEventListener('click', openNotificationsSheet);
   document.getElementById('trendsTopBtn').addEventListener('click', ()=>{ const v = document.body.dataset.view; if(TRENDS_FOR[v]) trendsTab = TRENDS_FOR[v]; goToView('trends'); trendsBackTo = v === 'summary' ? null : v; });
   window.HB = {go:(v)=> goToView(v)};
   document.getElementById('returnCalBtn').addEventListener('click', ()=>{ if(!isOn('calendar')) goToView('calendar'); });
@@ -5328,7 +5436,7 @@ async function toggleClockIn(){
       await saveKey('calendar-data', calendarData);
       updateClockInBtn();
       renderCalendarAll(); renderRentTab(); renderToilTab();
-      showToast(forgot ? 'You clocked in on '+shortDate(day)+' \u2014 enter the finish time.' : 'Clocked out at '+timeStr+'.');
+      showToast(forgot ? 'You clocked in on '+shortDate(day)+' \u2014 enter the finish time.' : 'Clocked out at '+timeStr+'.'); if(!forgot) logActivity('Clocked out at '+timeStr+'.');
       goToCalendarDate(day);
     }else{
       const today = todayStr();
@@ -5342,7 +5450,7 @@ async function toggleClockIn(){
       await saveKey('calendar-data', calendarData);
       updateClockInBtn();
       renderCalendarAll();
-      showToast('Clocked in at '+timeStr+'.');
+      showToast('Clocked in at '+timeStr+'.'); logActivity('Clocked in at '+timeStr+'.');
     }
   }finally{
     clockBusy = false;
@@ -5527,6 +5635,7 @@ function fitSummary(){
   if(dl){ const buls = [].slice.call(dl.querySelectorAll('.w-todos .d-bul')); buls.forEach(b=>{ b.style.display = ''; }); for(let i = buls.length - 1; i >= 1 && dl.scrollHeight > dl.clientHeight + 1; i--) buls[i].style.display = 'none'; }
 }
 function renderSummary(){
+  wsSchedule();
   const box = document.getElementById('summaryBody');
   if(!box) return;
   const today = todayStr(), e = calendarData[today];
@@ -5844,7 +5953,7 @@ async function importInbox(){
       if(document.getElementById('view-settings').classList.contains('active')) renderAutoSetup();
       if(document.getElementById('view-mileage').classList.contains('active')) renderMileageTab();
       if(document.getElementById('view-summary').classList.contains('active')) renderSummary();
-      if(evMsgs.length){ const goEv = evGo && (evGo === 'sleep' ? ()=>{ trendsTab = 'sleep'; goToView('trends'); } : (evGo === 'workclose' ? ()=>{ goToView('summary'); setTimeout(()=>{ if(autoMeta.workPending) openWorkClockOutSheet(); }, 350); } : evGo)); showToast(evMsgs.join(' '), goEv || undefined); }
+      if(evMsgs.length) evMsgs.forEach(m=> logActivity(m)); if(evMsgs.length){ const goEv = evGo && (evGo === 'sleep' ? ()=>{ trendsTab = 'sleep'; goToView('trends'); } : (evGo === 'workclose' ? ()=>{ goToView('summary'); setTimeout(()=>{ if(autoMeta.workPending) openWorkClockOutSheet(); }, 350); } : evGo)); showToast(evMsgs.join(' '), goEv || undefined); }
     }
     if(spendMeta.seen.length > 300) spendMeta.seen = spendMeta.seen.slice(-300);
     if(added || bizAdded || emptyTaps || sawTest || evs.length){
@@ -5858,7 +5967,7 @@ async function importInbox(){
       const parts = [];
       if(added) parts.push(added+' payment'+(added === 1 ? '' : 's'));
       if(bizAdded) parts.push(bizAdded+' business expense'+(bizAdded === 1 ? '' : 's'));
-      if(parts.length) showToast(parts.join(' and ')+' added from Apple Pay.', added ? 'budget:spend' : 'expenses');
+      if(parts.length){ showToast(parts.join(' and ')+' added from Apple Pay.', added ? 'budget:spend' : 'expenses'); logActivity(parts.join(' and ')+' added from Apple Pay.'); }
       else if(emptyTaps) showToast('A tap arrived with no details \u2014 the Shortcut isn\u2019t passing them in yet (Settings \u2192 Apple Pay capture).');
       else if(sawTest) showToast('Test received \u2014 Apple Pay capture works.');
     }
@@ -6660,7 +6769,7 @@ let finRecurAll = {dd:false, income:false};
 function renderFinRecurring(box, kind, forYm, compact){
   const isDD = kind === 'dd', list = isDD ? finDD : finIncome, key = isDD ? 'fin-dd' : 'fin-income';
   const today = todayStr(), ym = forYm || finCurKey();
-  const monthTot = finMonthTotal(list, ym);
+  const mpBills = isDD ? finMonthPlan(ym) : null, monthTot = isDD ? finR2(mpBills.bills + mpBills.rent) : finMonthTotal(list, ym);
   const avg = list.filter(it=> it.active !== false).reduce((a,it)=> a + it.amount*(FIN_PER_MONTH[it.freq] || 0), 0);
   const rows = list.map(it=> ({it, next: finNext(it, today)})).sort((a,b)=> (a.next || '9999').localeCompare(b.next || '9999'));
   const freqOpts = sel=> FIN_FREQ.map(f=> '<option value="'+f[0]+'"'+(f[0]===sel ? ' selected' : '')+'>'+f[1]+'</option>').join('');
@@ -6670,15 +6779,16 @@ function renderFinRecurring(box, kind, forYm, compact){
   const shownRows = showAllRows ? rows : rows.slice(0, 4);
   h += '<div class="card">'+(rows.length ? shownRows.map(r=>{
     const it = r.it, open = String(finOpenItem) === String(it.id);
-    const sub = finFreqLabel(it.freq)+'\u2003'+(it.active === false ? 'paused' : (r.next ? finDateLabel(r.next) : (it.freq === 'once' ? shortDate(it.date) : 'ended')));
-    return '<div class="fin-item"><div class="fin-item-top" data-fin-open="'+it.id+'"><div style="min-width:0;"><b>'+escapeHtml(it.name)+'</b><div class="stat-sub" style="margin:2px 0 0;">'+sub+'</div></div><b style="'+(it.active === false ? 'opacity:.5;' : '')+(isDD ? '' : 'color:var(--home);')+'">'+money(it.amount)+'</b></div>'+
+    const occN = it.active === false ? 0 : finOccurrences(it, ym).length, perTot = finR2(it.amount*occN);
+    const sub = finFreqLabel(it.freq)+'\u2003'+(it.active === false ? 'paused' : (r.next ? finDateLabel(r.next) : (it.freq === 'once' ? shortDate(it.date) : 'ended')))+(occN > 1 ? '\u2003'+occN+' payments this '+finWord()+' = '+money(perTot) : (occN === 0 && it.active !== false ? '\u2003none this '+finWord() : ''));
+    return '<div class="fin-item"><div class="fin-item-top" data-fin-open="'+it.id+'"><div style="min-width:0;"><b>'+escapeHtml(it.name)+'</b><div class="stat-sub" style="margin:2px 0 0;">'+sub+'</div></div><b style="'+(it.active === false || !occN ? 'opacity:.5;' : '')+(isDD ? '' : 'color:var(--home);')+'">'+money(occN > 1 ? perTot : it.amount)+'</b></div>'+
       (open ? '<div class="fin-edit"><div class="ff-grid">'+
         '<label class="ff ff-wide"><span>Name</span><input type="text" data-fe="name" value="'+escapeHtml(it.name)+'"></label>'+
         '<label class="ff"><span>Amount (\u00a3)</span><input type="number" inputmode="decimal" step="0.01" min="0" data-fe="amount" value="'+it.amount+'"></label>'+
         '<label class="ff"><span>'+(it.freq === 'once' ? 'Date' : ((it.freq === 'lastfri' || it.freq === 'lastwd') ? 'Starting from' : 'Next payment date'))+'</span><input type="date" data-fe="date" value="'+it.date+'"></label>'+
         '<label class="ff ff-wide"><span>How often</span><select data-fe="freq">'+freqOpts(it.freq)+'</select></label>'+(isDD ? '<label class="ff ff-wide ff-check"><input type="checkbox" data-fe="confirm"'+(it.confirm ? ' checked' : '')+'><span>Ask me to tick it off when it is due</span></label>' : '')+'</div>'+
         '<div class="fin-edit-row"><button type="button" class="btn small" data-fe-save="'+it.id+'">Save</button><button type="button" class="btn secondary small" data-fe-pause="'+it.id+'">'+(it.active === false ? 'Resume' : 'Pause')+'</button><button type="button" class="btn secondary small" data-fe-del="'+it.id+'">Delete</button></div></div>' : '')+'</div>';
-  }).join('') : '<div class="stat-sub">'+(isDD ? 'No bills yet.' : 'No income added yet.')+'</div>')+'</div>';
+  }).join('') : '<div class="stat-sub">'+(isDD ? 'No bills yet.' : 'No income added yet.')+'</div>')+(isDD && mpBills.rent > 0 ? '<div class="fin-item"><div class="fin-item-top"><div style="min-width:0;"><b>Rent paid</b><div class="stat-sub" style="margin:2px 0 0;">from your transactions this '+finWord()+'</div></div><b>'+money(mpBills.rent)+'</b></div></div>' : '')+'</div>';
   if(rows.length > 4) h += '<button type="button" class="btn secondary small block" data-fr-all style="margin-bottom:8px;">'+(showAllRows ? 'Show fewer' : 'Show all '+rows.length)+'</button>';
   h += '<button type="button" class="btn secondary block" id="frToggle">+ Add '+(isDD ? 'bill' : 'income')+'</button>'+
     '<div class="card" id="frForm" hidden style="margin-top:10px;"><div class="ff-grid">'+
@@ -7467,11 +7577,11 @@ function spSuggestInit(dir){
   const all = spAllNames(dir);
   const draw = ()=>{
     const q = mer.value.trim().toLowerCase();
-    const hits = (q ? all.filter(n=> n.toLowerCase().indexOf(q) > -1 && n.toLowerCase() !== q) : all).sort((a, b)=> q ? ((b.toLowerCase().indexOf(q) === 0) - (a.toLowerCase().indexOf(q) === 0)) : 0).slice(0, 6);
+    const hits = (q ? all.filter(n=> n.toLowerCase().indexOf(q) > -1 && n.toLowerCase() !== q) : []).sort((a, b)=> q ? ((b.toLowerCase().indexOf(q) === 0) - (a.toLowerCase().indexOf(q) === 0)) : 0).slice(0, 8);
     box.hidden = mer.hidden || !hits.length;
     box.innerHTML = hits.map(n=> '<button type="button" class="sp-sug" data-sug="'+escapeHtml(n)+'">'+escapeHtml(n)+'</button>').join('');
   };
-  mer.oninput = draw; mer.onfocus = draw;
+  mer.oninput = draw; mer.onfocus = draw; mer.setAttribute('autocapitalize','words');
   box.onclick = (e)=>{ const b = e.target.closest('[data-sug]'); if(!b) return; mer.value = b.dataset.sug; box.hidden = true; const a = document.getElementById('spAmt'); if(a && !a.value) a.focus(); };
   if(!mer.hidden) draw();
 }
@@ -7503,8 +7613,8 @@ function renderFinSpend(box){
   const accountHtml = '<div class="card lg-acct"><div class="la-r1"><span class="la-l">Spending account</span><button type="button" class="pill" data-sp-acct>'+(acctNow ? 'Update' : 'Set balance')+'</button></div>'+
     '<div class="la-r2"><b class="la-bal">'+(acctNow ? amt(acctNow.value) : '\u2014')+'</b><span class="la-io"><span>In <b>'+whole(mpNow.incomeSoFar)+'</b></span><span>Out <b>'+whole(mpNow.spentAll)+'</b></span><span class="la-lc" data-open-lc style="cursor:pointer;">Loose change <b>'+(lcSt.hide ? '\u2014' : (lcAvail < 0 ? '\u2212' : '')+whole(lcAvail))+'</b></span></span></div>'+
     (ym !== finCurKey() ? '<div class="la-m">'+finPeriodLabel(ym)+'</div>' : '')+(acctNow ? '' : '<div class="stat-sub" style="margin:4px 0 0;">Type what the account shows; payments then keep it up to date.</div>')+'</div>';
-  h += accountHtml+'<div class="card sp-addcard"><div class="sp-add1"><div class="seg sp-dir"><button type="button" data-sp-dir="out" class="sel-home" title="Money out" aria-label="Money out">\u2212</button><button type="button" data-sp-dir="in" title="Money in" aria-label="Money in">+</button></div><input type="text" id="spAmt" inputmode="decimal" placeholder="\u00a3" aria-label="Amount"><select id="spPlace" aria-label="Where"></select><button type="button" class="btn small" id="spAddBtn">Add</button></div>'+
-    '<input type="text" id="spMer" placeholder="Where?" autocomplete="off" style="width:100%;margin-top:6px;" hidden></div>';
+  h += accountHtml+'<div class="card sp-addcard"><div class="sp-add1"><div class="seg sp-dir"><button type="button" data-sp-dir="out" class="sel-home" title="Money out" aria-label="Money out">\u2212</button><button type="button" data-sp-dir="in" title="Money in" aria-label="Money in">+</button></div><input type="text" id="spAmt" inputmode="decimal" placeholder="\u00a3" aria-label="Amount"><select hidden id="spPlace" aria-label="Where"></select><button type="button" class="btn small" id="spAddBtn">Add</button></div>'+
+    '<input type="text" id="spMer" placeholder="Where?" autocomplete="off" style="width:100%;margin-top:6px;"></div>';
   const ledgerCardHtml = '<div class="card" id="lgCard"><div class="sp-month" style="margin-bottom:6px;"><button type="button" class="chip-btn" data-sp-m="-1" aria-label="Earlier month">\u2039</button><b>'+label+'</b><button type="button" class="chip-btn" data-sp-m="1" aria-label="Later month">\u203a</button></div>'+
     '<div class="lg-tot"><span id="lgTot"></span><span class="stat-sub" id="lgSum" style="margin:0;"></span></div>'+
     (spendFilter ? '<div style="margin:0 0 6px;"><span class="chip-btn active" data-sp-filter-clear style="cursor:pointer;">'+escapeHtml((spendCatById(spendFilter) || {name:'To sort'}).name)+' \u00d7</span></div>' : '')+
@@ -7532,7 +7642,7 @@ function renderFinSpend(box){
     sel.innerHTML = list.map(x=> '<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join('')+'<option value="__else">'+(spendDir === 'in' ? 'Search or type who it\u2019s from\u2026' : 'Search all places\u2026')+'</option>';
     mer.placeholder = spendDir === 'in' ? 'From?' : 'Where?';
     const showText = ()=>{ mer.hidden = sel.value !== '__else'; if(!mer.hidden){ mer.focus(); } spSuggestInit(spendDir); };
-    sel.onchange = showText; mer.hidden = sel.value !== '__else';
+    sel.value = '__else'; mer.hidden = false;
     spSuggestInit(spendDir);
   };
   box.querySelectorAll('[data-sp-dir]').forEach(b=> b.addEventListener('click', ()=>{ spendDir = b.dataset.spDir; applyDir(); }));
@@ -7721,6 +7831,26 @@ async function autoHandleEvent(d){
   const hasLoc = isFinite(lat) && isFinite(lon) && !(lat === 0 && lon === 0);
   autoMeta.seen = Object.assign({}, autoMeta.seen, {[ev]: t || Date.now()});
   await autoSaveMeta();
+  if(ev === 'wclock-in'){
+    if(clockInState) return null;
+    const when = t || Date.now(), day = fmt(new Date(when)), ts = autoHM(when);
+    if(!calendarData[day]) calendarData[day] = {status:'home', shift:{start:null, finish:null, breakMins:0, title:''}};
+    if(!calendarData[day].shift) calendarData[day].shift = {start:null, finish:null, breakMins:0, title:''};
+    calendarData[day].shift.start = ts; calendarData[day].shift.finish = null;
+    clockInState = {date:day, start:ts}; autoMeta.workPending = null; autoMarkClocked(day); await autoSaveMeta();
+    await saveKey('clock-in-state', clockInState); await saveKey('calendar-data', calendarData); updateClockInBtn(); renderCalendarAll();
+    return 'Clocked in at '+ts+' (from the widget).';
+  }
+  if(ev === 'wclock-out'){
+    if(!clockInState) return null;
+    const ts = await autoClockOut(t || Date.now());
+    return ts ? 'Clocked out at '+ts+' (from the widget).' : null;
+  }
+  if(ev === 'wdrive-b' || ev === 'wdrive-p'){
+    const dr = mileageDrafts.find(x=> String(x.id) === String(d.c)); if(!dr) return null;
+    const had = mileageDrafts.length; await autoApplyDraft(dr, ev === 'wdrive-b' ? 'business' : 'personal');
+    return mileageDrafts.length < had ? 'Drive marked '+(ev === 'wdrive-b' ? 'business' : 'personal')+' (from the widget).' : 'A drive from the widget still needs its miles \u2014 open Drives to check.';
+  }
   if(ev === 'work-open') return await autoWorkOpen(t || Date.now());
   if(ev === 'work-close') return await autoWorkClose(t || Date.now());
   if(ev === 'trip-start'){
@@ -7810,6 +7940,7 @@ function autoWorkVerdict(t){
   if(e && e.isAL) return {ok:false, short:'annual leave', why:'That day is marked as annual leave.'+forgot};
   if(!(e && e.shift && (e.shift.start || e.shift.finish || e.shift.title))) return {ok:false, short:'no shift that day', why:'That day has no shift in your calendar, so you were not clocked in.'+forgot};
   if(timeStr < w.from || timeStr > w.to) return {ok:false, short:'outside '+w.from+'\u2013'+w.to, why:'It is '+timeStr+', outside the hours you set to clock in ('+w.from+'\u2013'+w.to+'). Change them in Work clock.'+forgot};
+  if(e && e.shift && e.shift.start && e.shift.finish && e.shift.finish > e.shift.start && e.shift.finish <= timeStr) return {ok:false, short:'shift already finished', why:'That day\u2019s shift is already in your calendar ('+e.shift.start+'\u2013'+e.shift.finish+') and it finished before this, so it was not clocked in again.'+forgot};
   if(e && e.shift && e.shift.finish && autoMeta.clocked && autoMeta.clocked[day]) return {ok:false, short:'that day already has a finish time', why:'That day already has a finish time ('+e.shift.finish+'), so it counts as done.'+forgot};
   return {ok:true, why:'It would clock you in at '+timeStr+'.'+forgot};
 }
@@ -7888,7 +8019,19 @@ function vanStartFar(dr){
   const d = vanDraftOffset(dr);
   return d > VAN_GAP_M ? (d >= 1000 ? (d/1609.344).toFixed(1)+' mi' : Math.round(d)+' m') : '';
 }
+// a van move is shown exactly like a detected drive: it waits in "Drives to check" as a draft with a guessed distance
+function vanMakeMoveDrafts(){
+  let added = false;
+  vanPending().forEach(g=>{
+    if(mileageDrafts.some(d=> d.vanMove && String(d.bridgeFor) === String(g.next.id))) return;
+    const when = g.next.startT - 60000, miles = Math.max(0.1, Math.round(g.m/1609.344*1.3*10)/10);
+    mileageDrafts.push({id:uid(), date:fmt(new Date(when)), startT:when, endT:when, mins:0, from:{text:mileageShortPlace(g.prev.to), lat:g.a.lat, lon:g.a.lon}, to:{text:mileageShortPlace(g.next.from), lat:g.b.lat, lon:g.b.lon}, miles, stops:[], resolved:true, vanMove:true, bridgeFor:g.next.id});
+    added = true;
+  });
+  if(added) saveKey('mileage-drafts', mileageDrafts);
+}
 function renderMileageDrafts(){
+  try{ vanMakeMoveDrafts(); }catch(e){}
   const card = document.getElementById('mileageDraftsCard'), body = document.getElementById('mileageDraftsBody');
   if(!card || !body) return;
   if(!mileageDrafts.length){ card.style.display = 'none'; body.innerHTML = ''; return; }
@@ -7899,7 +8042,7 @@ function renderMileageDrafts(){
     const prev = autoPrevDraft(dr);
     const nm = (t, id)=> t ? mileageShortPlace(t) : (autoResolving[id] ? 'Finding the place\u2026' : 'Place not found'), fromL = nm(dr.from.text, dr.id), toL = nm(dr.to.text, dr.id);
     return '<div class="fin-item" data-draft="'+dr.id+'"><div style="min-width:0;"><b class="trip-title">'+escapeHtml(fromL)+' \u2192 '+escapeHtml(toL)+'</b>'+((dr.stops || []).length ? '<div class="stat-sub" style="margin:2px 0 0;">via '+escapeHtml(dr.stops.map(mileageDisplayName).join(', '))+'</div>' : '')+
-      (vanStartFar(dr) ? '<div class="stat-sub" style="margin:3px 0 0;color:var(--danger);">Started '+vanStartFar(dr)+' from where the last journey ended \u2014 confirm it and you will be asked what the move was for.</div>' : '')+(dr.guess ? '<div class="stat-sub" style="margin:3px 0 0;color:var(--danger);">The end of this drive was never recorded \u2014 it finishes where your next drive began, and the time is a guess.</div>' : '')+'<div class="trip-meta" style="margin-top:3px;"><span>'+shortDate(dr.date)+'</span><span>'+hm(dr.startT)+(dr.guess ? '\u2013?' : '\u2013'+hm(dr.endT))+'</span><span>'+(dr.guess ? '~' : '')+dr.mins+' min</span><span><b>'+(dr.miles != null ? Number(dr.miles).toFixed(1)+' mi' : 'distance pending')+'</b></span></div></div>'+
+      (vanStartFar(dr) && !dr.vanMove ? '<div class="stat-sub" style="margin:3px 0 0;color:var(--danger);">Started '+vanStartFar(dr)+' from where the last journey ended \u2014 confirm it and you will be asked what the move was for.</div>' : '')+(dr.vanMove ? '<div class="stat-sub" style="margin:3px 0 0;">The van moved between these two drives \u2014 distance is an estimate until you confirm.</div>' : '')+(dr.guess ? '<div class="stat-sub" style="margin:3px 0 0;color:var(--danger);">The end of this drive was never recorded \u2014 it finishes where your next drive began, and the time is a guess.</div>' : '')+'<div class="trip-meta" style="margin-top:3px;"><span>'+shortDate(dr.date)+'</span><span>'+hm(dr.startT)+(dr.guess ? '\u2013?' : '\u2013'+hm(dr.endT))+'</span><span>'+(dr.guess ? '~' : '')+dr.mins+' min</span><span><b>'+(dr.miles != null ? Number(dr.miles).toFixed(1)+' mi' : 'distance pending')+'</b></span></div></div>'+
       '<div class="sp-btnrow"><button type="button" class="btn small" data-dr-apply="business" data-id="'+dr.id+'">Business</button><button type="button" class="btn small secondary" data-dr-apply="personal" data-id="'+dr.id+'">Personal</button></div>'+
       '<div class="sp-btnrow" style="margin-top:6px;gap:14px;"><a class="fin-link" data-dr-edit="'+dr.id+'">Edit</a>'+(prev ? '<a class="fin-link" data-dr-merge="'+dr.id+'">Merge with previous</a>' : '')+'<a class="fin-link" data-dr-del="'+dr.id+'">Delete</a></div>'+
       '<div class="fin-edit" data-dr-panel="'+dr.id+'" hidden><input type="text" data-dr-from value="'+escapeHtml(dr.from.text || '')+'" placeholder="From"><input type="text" data-dr-to value="'+escapeHtml(dr.to.text || '')+'" placeholder="To"><input type="number" inputmode="decimal" step="0.1" min="0" data-dr-miles value="'+(dr.miles != null ? dr.miles : '')+'" placeholder="Miles">'+
@@ -7908,7 +8051,7 @@ function renderMileageDrafts(){
   const find = id=> mileageDrafts.find(x=> String(x.id) === String(id));
   body.querySelectorAll('[data-dr-apply]').forEach(b=> b.addEventListener('click', ()=>{ const dr = find(b.dataset.id); if(dr) autoApplyDraft(dr, b.dataset.drApply); }));
   body.querySelectorAll('[data-dr-edit]').forEach(a=> a.addEventListener('click', ()=>{ const p = body.querySelector('[data-dr-panel="'+a.dataset.drEdit+'"]'); if(p) p.hidden = !p.hidden; }));
-  body.querySelectorAll('[data-dr-del]').forEach(a=> a.addEventListener('click', async ()=>{ mileageDrafts = mileageDrafts.filter(x=> String(x.id) !== a.dataset.drDel); await saveKey('mileage-drafts', mileageDrafts); renderMileageTab(); }));
+  body.querySelectorAll('[data-dr-del]').forEach(a=> a.addEventListener('click', async ()=>{ const gone = mileageDrafts.find(x=> String(x.id) === a.dataset.drDel); if(gone && gone.vanMove){ const nx = mileageTrips.find(x=> String(x.id) === String(gone.bridgeFor)); if(nx){ nx.noBridge = true; await saveKey('mileage-trips', mileageTrips); } } mileageDrafts = mileageDrafts.filter(x=> String(x.id) !== a.dataset.drDel); await saveKey('mileage-drafts', mileageDrafts); renderMileageTab(); }));
   body.querySelectorAll('[data-dr-merge]').forEach(a=> a.addEventListener('click', async ()=>{
     const dr = find(a.dataset.drMerge), p = dr && autoPrevDraft(dr);
     if(!dr || !p) return;
@@ -7941,11 +8084,20 @@ async function autoApplyDraft(dr, category){
   if(!(dr.miles > 0)){ showToast('Add the miles first (Edit).'); return; }
   if(!dr.from.text || !dr.to.text){ showToast('The places are still being found \u2014 give it a moment.'); return; }
   const ok = pt=> pt && isFinite(Number(pt.lat)) && isFinite(Number(pt.lon)) ? {lat:Number(pt.lat), lon:Number(pt.lon)} : null;
+  if(dr.vanMove){
+    let miles = dr.miles, est = true, route = null;
+    try{ const rt = await vanRouteGeo([ok(dr.from), ok(dr.to)]); if(rt){ miles = rt.miles; route = rt.pts; est = false; } }catch(e){}
+    const trip = {id:uid(), date:dr.date, from:dr.from.text, to:dr.to.text, category, miles:Math.max(0.1, miles), stops:[], mins:0, startT:dr.startT, endT:dr.endT, fp:ok(dr.from), tp:ok(dr.to), auto:true, est, bridgeFor:dr.bridgeFor};
+    mileageTrips.push(trip); if(route) vanRouteSet(trip.id, route);
+    mileageDrafts = mileageDrafts.filter(x=> x.id !== dr.id);
+    await saveKey('mileage-trips', mileageTrips); await saveKey('mileage-drafts', mileageDrafts);
+    vanMapMount(true); renderSummary(); renderMileageTab(); return;
+  }
   mileageTrips.push({id:uid(), date:dr.date, from:dr.from.text, to:dr.to.text, category, miles:dr.miles, stops:dr.stops || [], mins:dr.mins, startT:dr.startT || null, endT:dr.endT || null, fp:ok(dr.from), tp:ok(dr.to)});
   mileageDrafts = mileageDrafts.filter(x=> x.id !== dr.id);
   await saveKey('mileage-trips', mileageTrips); await saveKey('mileage-drafts', mileageDrafts);
   vanBackfill().catch(()=>{});
-  { const pend = vanPending().length; if(pend) showToast('The van moved without a journey \u2014 tap to say what it was for.', openVanMovesSheet); }
+  try{ vanMakeMoveDrafts(); }catch(e){}
   renderMileageTab();
   for(const addr of [dr.from.text].concat(dr.stops || [], [dr.to.text])) await ensureAddressLabelled(addr);
   renderMileageTab();
@@ -8083,6 +8235,16 @@ function renderAutoSetup(){
       '<li>Add <b>Repeat with Each</b> over the split lines. Inside, put <b>Get Contents of URL</b> as before but with <b>Request Body</b> = <b>File</b> \u2192 <b>Repeat Item</b>.</li>'+
       '<li>After <b>End Repeat</b> add <b>Save File</b> (same file, <b>Overwrite</b> on) with an empty Text. This is only reached when every send worked.</li>'+
       '<li>Skip empty lines inside the repeat with an <b>If</b> \u2192 Repeat Item <b>has any value</b>.</li></ol></div></details></div>'+
+    '<div class="set-label">One-tap install</div>'+
+    '<div class="acc-list" style="margin-bottom:10px;">'+accOpen('Homebase Send shortcut', autoMeta.link ? '\u2713 Link saved' : 'Not set', !!autoMeta.link, false, 'One shared shortcut, set up once, added to any phone in a tap')+
+      (autoMeta.link ? '<div class="sp-btnrow" style="margin-bottom:8px;"><a class="btn small" href="'+escapeHtml(autoMeta.link)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Add to Shortcuts</a><button type="button" class="btn secondary small" id="autoLinkClear">Change link</button></div>'
+        : '<div class="sp-add"><input type="url" id="autoLink" placeholder="https://www.icloud.com/shortcuts/\u2026" autocomplete="off" style="flex:1;"><button type="button" class="btn small" id="autoLinkSave">Save</button></div>')+
+      '<div class="stat-sub" style="margin:0 0 6px;">iPhone only installs shortcuts from an iCloud share link, and Home Base can\u2019t make or sign one itself. So build <b>Homebase Send</b> once on one phone, share it, paste the link here. The link syncs, so on the other phone you just tap <b>Add to Shortcuts</b>.</div>'+
+      '<ol class="sp-steps"><li>New shortcut named <b>Homebase Send</b>. Turn on <b>Receive input</b> from Share Sheet / Shortcuts (Text).</li>'+
+      '<li><b>Append to Text File</b>: Shortcut Input, file <b>homebase-queue.txt</b>, <b>Make New Line</b> on.</li>'+
+      '<li>Then your Homebase Flush steps: Get File \u2192 Split by New Lines \u2192 Repeat with Each \u2192 If Repeat Item has any value \u2192 Get Contents of URL (POST, Content-Type application/json, Request Body File = Repeat Item) \u2192 End \u2192 Save empty Text over the file.</li>'+
+      '<li>Share \u2192 <b>Copy iCloud Link</b>, paste above.</li>'+
+      '<li>Each automation then only needs: trigger \u2192 <b>Text</b> (its copied text) \u2192 <b>Run Shortcut</b> Homebase Send with the Text as input. Triggers themselves can\u2019t be shared, so you still add those on each phone.</li></ol></div></details></div>'+
     '<div class="set-label">The 7 automations<span class="auto-count">'+heard+' of 7 heard</span></div>'+
     '<div class="stat-sub" style="margin:0 2px 8px;">A tick means Home Base has heard it.</div>'+
     '<div class="sp-btnrow" style="margin-bottom:8px;"><button type="button" class="btn secondary small" id="autoCopyUrlBtn">Copy URL</button><button type="button" class="btn secondary small" id="autoTestBtn">Test the link</button><button type="button" class="btn secondary small" id="autoCheckBtn">Check for new signals</button></div><div class="stat-sub" id="autoTestMsg" style="margin:0 2px 8px;"></div>'+
@@ -8110,6 +8272,9 @@ function renderAutoSetup(){
   box.querySelectorAll('[data-work-h]').forEach(b=> b.addEventListener('click', ()=> saveWork({minH:Math.max(1, Math.min(14, autoWork().minH + parseInt(b.dataset.workH, 10)))})));
   ['workFrom','workTo'].forEach(id=>{ const el = document.getElementById(id); if(el) el.addEventListener('change', ()=>{ if(el.value) saveWork(id === 'workFrom' ? {from:el.value} : {to:el.value}); }); });
   { const wb = document.getElementById('workCheckBtn'); if(wb) wb.addEventListener('click', ()=>{ const v = autoWorkVerdict(Date.now()), m = document.getElementById('workCheckMsg'); if(m){ m.textContent = (v.ok ? '\u2713 ' : '\u2717 ')+v.why; m.style.color = v.ok ? 'var(--pos)' : 'var(--danger)'; } }); }
+  { const ls = document.getElementById('autoLinkSave'), lc = document.getElementById('autoLinkClear');
+    if(ls) ls.addEventListener('click', async ()=>{ const v = (document.getElementById('autoLink').value || '').trim(); if(!/^https:\/\/(www\.)?icloud\.com\/shortcuts\//.test(v)){ showToast('That isn\u2019t an iCloud shortcut link.'); return; } autoMeta.link = v; await autoSaveMeta(); renderAutoSetup(); });
+    if(lc) lc.addEventListener('click', async ()=>{ delete autoMeta.link; await autoSaveMeta(); renderAutoSetup(); }); }
   document.getElementById('autoCopyUrlBtn').addEventListener('click', ()=> copyText(spendEndpoint(), 'URL'));
   document.getElementById('autoTestBtn').addEventListener('click', autoSendPing);
   box.querySelectorAll('[data-auto-url]').forEach(b=> b.addEventListener('click', ()=> copyText(spendEndpoint(), 'URL')));
@@ -8781,6 +8946,285 @@ function trDonut(slices, total){
   return '<svg class="tr-donut" viewBox="0 0 160 160" role="img" aria-label="Where your spending goes"><circle cx="80" cy="80" r="'+R+'" fill="none" stroke="var(--surface-2)" stroke-width="26"></circle>'+arcs+
     '<text x="80" y="76" text-anchor="middle" class="td-l">Spent</text><text x="80" y="96" text-anchor="middle" class="td-v">\u00a3'+Math.round(total).toLocaleString('en-GB')+'</text></svg>';
 }
+// ---------- Trends explorer: every trackable thing on the chart that suits it ----------
+const TRX_RANGES = [['7D',7],['30D',30],['90D',90],['1Y',365],['All',0]];
+let trxUI = (()=>{ try{ return JSON.parse(localStorage.getItem('homebase:trx-ui') || '{}') || {}; }catch(e){ return {}; } })();
+function trxSaveUI(){ try{ localStorage.setItem('homebase:trx-ui', JSON.stringify(trxUI)); }catch(e){} }
+const trxR1 = n=> Math.round(n*10)/10;
+const trxH = v=> trxR1(v)+'h';
+const trxGBP = v=> '£'+Math.round(v).toLocaleString('en-GB');
+const trxKg = v=> trxR1(v).toLocaleString('en-GB')+' kg';
+const trxMins = v=> autoMins(Math.round(v));
+const trxClock = v=> minutesToClock(((Math.round(v) % 1440) + 1440) % 1440);
+function trxDates(from, to){ const a = []; for(let d = from; d <= to; d = addDays(d, 1)) a.push(d); return a; }
+function trxSum(arr){ return arr.reduce((a, x)=> a + x, 0); }
+function trxBucketKey(d, g){ return g === 'day' ? d : g === 'week' ? mondayOf(d) : d.slice(0,7)+'-01'; }
+function trxNiceMax(v){ if(!(v > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v/p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 4 ? 4 : n <= 5 ? 5 : n <= 8 ? 8 : 10)*p; }
+function trxStep(rough, clock){ if(clock){ const c = [5, 10, 15, 30, 60, 120, 180, 240, 360].find(x=> x >= rough); return c || 360; } const p = Math.pow(10, Math.floor(Math.log10(rough || 1))); return ([1, 2, 2.5, 5, 10].find(x=> x*p >= rough - 1e-9) || 10)*p; }
+function trxAxisFmt(m, v){ if(m.axis) return m.axis(v); if(m.unit === '£') return '£'+Math.round(v); if(m.unit === 'h') return trxR1(v)+'h'; if(m.unit === 'kg') return Math.round(v)+''; return String(Math.round(v*100)/100); }
+function trxLabel(d, g){ const x = parseYMD(d); return g === 'month' ? TR_MON[x.getMonth()] : x.getDate()+'/'+(x.getMonth()+1); }
+function trxLong(d, g){ if(g === 'month') return TR_MON[parseYMD(d).getMonth()]+' '+parseYMD(d).getFullYear(); if(g === 'week') return 'Week of '+shortDate(d); return niceDate(d); }
+
+// ---- data: one function per thing you can track. daily() gives {date: value} for the days that have a value ----
+function trxShiftDays(){ return Object.keys(calendarData).filter(d=> calendarData[d] && shiftHours(calendarData[d].shift)); }
+function trxSpendByDay(){ const om = finOthersMap(), o = {}; spendTxns.forEach(t=>{ if(t.date) (o[t.date] = o[t.date] || []).push({v:t.amount - (om[t.id] || 0), t}); }); return o; }
+function trxSleepRows(){ return sleepLog.filter(z=> z.night && z.start && z.end && !isNaN(new Date(z.start)) && !isNaN(new Date(z.end))); }
+function trxGymDays(){ const o = {}; gymLog.forEach(l=>{ if(!l.wu && l.date) (o[l.date] = o[l.date] || []).push(l); }); return o; }
+function trxExercises(){ const n = {}; gymLog.forEach(l=>{ if(!l.wu) n[l.ex] = (n[l.ex] || 0) + 1; }); return Object.keys(n).sort((a, b)=> n[b] - n[a]).map(id=> gymById(id)).filter(Boolean).slice(0, 14); }
+function trxMake(){
+  const T = {};
+  const asObj = (rows, key, val)=>{ const o = {}; rows.forEach(r=>{ o[key(r)] = val(r); }); return o; };
+  T.work = [
+    {id:'hours', label:'Hours worked', type:'bars', agg:'sum', zero:true, fmt:trxH, unit:'h', daily:()=> asObj(trxShiftDays(), d=> d, d=> shiftHours(calendarData[d].shift)), open:true},
+    {id:'inout', label:'Clock in and out', type:'span', hint:'Each bar runs from clock in to clock out', daily:()=>({}), spans:()=>{ const o = {}; trxShiftDays().forEach(d=>{ const s = calendarData[d].shift, a = timeToMinutes(s.start), b = timeToMinutes(s.finish); if(a == null || b == null) return; o[d] = [a, b <= a ? b + 1440 : b]; }); return o; }, open:true},
+    {id:'toilbal', label:'TOIL balance', type:'line', agg:'last', fmt:v=> (v >= 0 ? '+' : '−')+trxH(Math.abs(v)), unit:'h', ref:{v:0, l:'0'}, daily:()=>{ const o = {}; computeToilWeeks().weeks.forEach(w=>{ o[w.weekEnd > todayStr() ? todayStr() : w.weekEnd] = w.balance; }); return o; }},
+    {id:'toilwk', label:'TOIL per week', type:'bars', agg:'sum', fmt:v=> (v >= 0 ? '+' : '−')+trxH(Math.abs(v)), unit:'h', daily:()=>{ const o = {}; computeToilWeeks().weeks.forEach(w=>{ o[w.weekStart] = w.delta; }); return o; }, signed:true},
+    {id:'cum', label:'Hours since start', type:'line', agg:'last', fmt:trxH, unit:'h', daily:()=>{ const o = {}; let run = 0; trxShiftDays().sort().forEach(d=>{ run += shiftHours(calendarData[d].shift); o[d] = run; }); return o; }},
+    {id:'break', label:'Breaks taken', type:'bars', agg:'avg', fmt:v=> Math.round(v)+' min', unit:'', daily:()=> asObj(trxShiftDays().filter(d=> calendarData[d].shift.breakMins != null), d=> d, d=> calendarData[d].shift.breakMins || 0)},
+    {id:'leave', label:'Annual leave', type:'bars', agg:'sum', zero:true, fmt:trxH, unit:'h', daily:()=> asObj(trxShiftDays().filter(d=> calendarData[d].isAL), d=> d, d=> shiftHours(calendarData[d].shift))},
+    {id:'wheat', label:'Shift calendar', type:'heat', fmt:trxH, daily:()=> asObj(trxShiftDays(), d=> d, d=> shiftHours(calendarData[d].shift))}
+  ];
+  T.sleep = [
+    {id:'len', label:'Time in bed', type:'line', agg:'avg', fmt:trxMins, unit:'h', ref:{v:8, l:'8h'}, open:true, daily:()=>{ const o = {}; trxSleepRows().forEach(z=>{ o[z.night] = (o[z.night] || 0) + z.mins/60; }); return o; }, valueFmt:v=> trxMins(v*60)},
+    {id:'times', label:'Bedtime and wake-up', type:'span', hint:'Each bar runs from going to bed to waking up', daily:()=>({}), spans:()=>{ const o = {}; trxSleepRows().forEach(z=>{ const a = new Date(z.start), b = new Date(z.end); let bm = a.getHours()*60 + a.getMinutes(); if(bm < 12*60) bm += 1440; const wm = b.getHours()*60 + b.getMinutes() + 1440; o[z.night] = [bm, wm < bm ? wm + 1440 : wm]; }); return o; }, open:true},
+    {id:'bed', label:'Bedtime', type:'line', clock:true, agg:'avg', fmt:trxClock, axis:trxClock, daily:()=>{ const o = {}; trxSleepRows().forEach(z=>{ const a = new Date(z.start); let bm = a.getHours()*60 + a.getMinutes(); if(bm < 12*60) bm += 1440; o[z.night] = bm; }); return o; }},
+    {id:'wake', label:'Wake-up', type:'line', clock:true, agg:'avg', fmt:trxClock, axis:trxClock, daily:()=>{ const o = {}; trxSleepRows().forEach(z=>{ const b = new Date(z.end); o[z.night] = b.getHours()*60 + b.getMinutes(); }); return o; }},
+    {id:'sheat', label:'Sleep calendar', type:'heat', fmt:v=> trxMins(v*60), daily:()=>{ const o = {}; trxSleepRows().forEach(z=>{ o[z.night] = (o[z.night] || 0) + z.mins/60; }); return o; }}
+  ];
+  const trips = ()=> mileageTrips.filter(t=> t.date);
+  const tripSum = (f)=>{ const o = {}; trips().forEach(t=>{ o[t.date] = (o[t.date] || 0) + f(t); }); return o; };
+  T.driving = [
+    {id:'miles', label:'Miles', type:'bars', agg:'sum', zero:true, fmt:v=> fmtMi(v, 1)+' mi', unit:'', open:true, daily:()=> tripSum(t=> t.miles || 0)},
+    {id:'biz', label:'Business miles', type:'bars', agg:'sum', zero:true, fmt:v=> fmtMi(v, 1)+' mi', unit:'', daily:()=> tripSum(t=> t.category === 'business' ? (t.miles || 0) : 0)},
+    {id:'pers', label:'Personal miles', type:'bars', agg:'sum', zero:true, fmt:v=> fmtMi(v, 1)+' mi', unit:'', daily:()=> tripSum(t=> t.category !== 'business' ? (t.miles || 0) : 0)},
+    {id:'trips', label:'Number of trips', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v)+' trip'+(Math.round(v) === 1 ? '' : 's'), unit:'', daily:()=> tripSum(()=> 1)},
+    {id:'mins', label:'Time driving', type:'bars', agg:'sum', zero:true, fmt:trxMins, unit:'', axis:v=> Math.round(v/60*10)/10+'h', daily:()=> tripSum(t=> t.mins || 0)},
+    {id:'len', label:'Average trip length', type:'line', agg:'avg', fmt:v=> fmtMi(v, 1)+' mi', unit:'', daily:()=>{ const s = tripSum(t=> t.miles || 0), n = tripSum(()=> 1), o = {}; Object.keys(s).forEach(d=>{ o[d] = s[d]/n[d]; }); return o; }},
+    {id:'cum', label:'Total miles', type:'line', agg:'last', fmt:v=> fmtMi(v, 0)+' mi', unit:'', daily:()=>{ const s = tripSum(t=> t.miles || 0), o = {}; let run = 0; Object.keys(s).sort().forEach(d=>{ run += s[d]; o[d] = run; }); return o; }},
+    {id:'dheat', label:'Driving calendar', type:'heat', fmt:v=> fmtMi(v, 1)+' mi', daily:()=> tripSum(t=> t.miles || 0)}
+  ];
+  const awayDays = ()=> Object.keys(calendarData).filter(d=> calendarData[d] && calendarData[d].status === 'away');
+  T.away = [
+    {id:'nights', label:'Nights away', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v)+' night'+(Math.round(v) === 1 ? '' : 's'), unit:'', open:true, daily:()=> asObj(awayDays(), d=> d, ()=> 1)},
+    {id:'share', label:'Share of time away', type:'line', agg:'avg', fmt:v=> Math.round(v)+'%', unit:'', axis:v=> Math.round(v)+'%', hint:'Rolling 4 weeks', daily:()=>{ const o = {}, today = todayStr(), keys = Object.keys(calendarData).sort(); if(!keys.length) return o; const set = new Set(awayDays()); for(let d = addDays(keys[0], 27); d <= today; d = addDays(d, 1)){ let n = 0; for(let k = 0; k < 28; k++) if(set.has(addDays(d, -k))) n++; o[d] = n/28*100; } return o; }},
+    {id:'aheat', label:'Away calendar', type:'heat', fmt:v=> 'away', daily:()=> asObj(awayDays(), d=> d, ()=> 1)}
+  ];
+  const gd = ()=> trxGymDays();
+  T.gym = [
+    {id:'sess', label:'Sessions', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v)+' session'+(Math.round(v) === 1 ? '' : 's'), unit:'', open:true, daily:()=> asObj(Object.keys(gd()), d=> d, ()=> 1)},
+    {id:'sets', label:'Working sets', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v)+' sets', unit:'', daily:()=>{ const g = gd(), o = {}; Object.keys(g).forEach(d=>{ o[d] = g[d].length; }); return o; }},
+    {id:'vol', label:'Weight lifted', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v).toLocaleString('en-GB')+' kg', unit:'kg', axis:v=> v >= 1000 ? trxR1(v/1000)+'t' : Math.round(v), daily:()=>{ const g = gd(), o = {}; Object.keys(g).forEach(d=>{ o[d] = trxSum(g[d].map(gymVolume)); }); return o; }},
+    {id:'ex', label:'Exercise strength', type:'line', agg:'max', fmt:v=> Math.round(v*10)/10+'', unit:'', hint:'Best set of each session, scored for weight and reps', picker:'ex', open:true, daily:()=>{ const id = trxUI.gymEx || (trxExercises()[0] || {}).id, ex = id ? gymById(id) : null, o = {}; if(!ex) return o; gymLog.forEach(l=>{ if(l.ex !== id || l.wu || !l.date) return; const m = gymMetric(ex, l); if(!(o[l.date] > m)) o[l.date] = m; }); return o; }},
+    {id:'bw', label:'Bodyweight', type:'line', agg:'avg', fmt:trxKg, unit:'kg', daily:()=> asObj(gymBw.filter(x=> x.date && x.kg > 0), x=> x.date, x=> x.kg)},
+    {id:'len', label:'Session length', type:'line', agg:'avg', fmt:v=> Math.round(v)+' min', unit:'', daily:()=>{ const o = {}; Object.keys(gd()).forEach(d=>{ const t = gymTiming(d); if(t) o[d] = t.mins; }); return o; }},
+    {id:'muscles', label:'Sets per muscle', type:'rank', rank:(from, to)=>{ const by = {}; gymLog.forEach(l=>{ if(l.wu || !l.date || l.date < from || l.date > to) return; const ex = gymById(l.ex); if(!ex) return; ex.p.forEach(k=>{ by[k] = (by[k] || 0) + 1; }); ex.s.forEach(k=>{ by[k] = (by[k] || 0) + 0.5; }); }); return Object.keys(by).map(k=> ({name:GYM_M[k] ? GYM_M[k].n : k, v:by[k]})); }, fmt:v=> trxR1(v)+' sets'},
+    {id:'gheat', label:'Training calendar', type:'heat', fmt:v=> Math.round(v)+' sets', daily:()=>{ const g = gd(), o = {}; Object.keys(g).forEach(d=>{ o[d] = g[d].length; }); return o; }}
+  ];
+  const sd = ()=> trxSpendByDay();
+  T.spend = [
+    {id:'day', label:'Spending', type:'bars', agg:'sum', zero:true, fmt:v=> money(v), unit:'£', open:true, daily:()=>{ const s = sd(), o = {}; Object.keys(s).forEach(d=>{ o[d] = trxSum(s[d].map(x=> x.v)); }); return o; }},
+    {id:'pace', label:'This month against last', type:'pace', noMM:true, fmt:v=> money(v), unit:'£', hint:'Running total through the period, against the last one'},
+    {id:'cat', label:'By category', type:'rank', rank:(from, to)=>{ const by = {}, om = finOthersMap(); spendTxns.forEach(t=>{ if(!t.date || t.date < from || t.date > to) return; const k = t.cat || '_'; by[k] = (by[k] || 0) + t.amount - (om[t.id] || 0); }); return Object.keys(by).filter(k=> by[k] > 0).map(k=>{ const c = k === '_' ? null : spendCatById(k); return {name:c ? c.name : 'To sort', v:by[k], color:c ? c.color : '#8A8F98', id:k}; }); }, fmt:v=> money(v), goto:true},
+    {id:'merch', label:'Top places', type:'rank', rank:(from, to)=>{ const by = {}; spendTxns.forEach(t=>{ if(!t.date || t.date < from || t.date > to) return; const k = (t.merchant || 'Unknown').trim(); by[k] = (by[k] || 0) + t.amount; }); return Object.keys(by).map(k=> ({name:k, v:by[k]})); }, fmt:v=> money(v)},
+    {id:'cnt', label:'Number of payments', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v)+' payment'+(Math.round(v) === 1 ? '' : 's'), unit:'', daily:()=>{ const s = sd(), o = {}; Object.keys(s).forEach(d=>{ o[d] = s[d].length; }); return o; }},
+    {id:'avg', label:'Average payment', type:'line', agg:'avg', fmt:v=> money(v), unit:'£', daily:()=>{ const s = sd(), o = {}; Object.keys(s).forEach(d=>{ o[d] = trxSum(s[d].map(x=> x.v))/s[d].length; }); return o; }},
+    {id:'sheat', label:'Spending calendar', type:'heat', fmt:v=> money(v), daily:()=>{ const s = sd(), o = {}; Object.keys(s).forEach(d=>{ o[d] = trxSum(s[d].map(x=> x.v)); }); return o; }}
+  ];
+  T.money = [
+    {id:'port', label:'Portfolio value', type:'line', agg:'last', fmt:trxGBP, unit:'£', open:true, hint:'Saved each day you open the app, on this device', daily:()=> asObj(finSnap.filter(x=> x.date), x=> x.date, x=> x.value)}
+  ];
+  T.totals = [
+    {id:'todo', label:'To-dos done', type:'bars', agg:'sum', zero:true, fmt:v=> Math.round(v)+' done', unit:'', open:true, daily:()=>{ const o = {}; todos.forEach(t=>{ if(t.kind === 'task' && t.done && t.doneAt){ const d = String(t.doneAt).slice(0, 10); if(/^\d{4}-\d\d-\d\d$/.test(d)) o[d] = (o[d] || 0) + 1; } }); return o; }},
+    {id:'exp', label:'Expenses logged', type:'bars', agg:'sum', zero:true, fmt:v=> money(v), unit:'£', daily:()=>{ const o = {}; expenses.forEach(e=>{ if(e.date) o[e.date] = (o[e.date] || 0) + (e.amount || 0); }); return o; }}
+  ];
+  return T;
+}
+
+// ---- turning a metric into points for a range ----
+function trxRange(m, rd, off){
+  const today = todayStr(); let from, to = today;
+  if(rd > 0){ to = addDays(today, -(off || 0)*rd); from = addDays(to, -(rd - 1)); }
+  else { const ks = Object.keys(m.daily ? m.daily() : {}).concat(m.spans ? Object.keys(m.spans()) : []).sort(); from = ks.length ? ks[0] : addDays(today, -29); if(daysBetween(from, today) < 13) from = addDays(today, -13); }
+  return {from, to, days:daysBetween(from, to) + 1};
+}
+function trxSeries(m, from, to){
+  const days = daysBetween(from, to) + 1, g = days <= 35 ? 'day' : days <= 200 ? 'week' : 'month';
+  const daily = m.daily(), buckets = {}, order = [];
+  const put = (k, v)=>{ if(!(k in buckets)){ buckets[k] = []; order.push(k); } buckets[k].push(v); };
+  if(m.zero) trxDates(from, to).forEach(d=>{ put(trxBucketKey(d, g), daily[d] || 0); });
+  else Object.keys(daily).sort().forEach(d=>{ if(d >= from && d <= to) put(trxBucketKey(d, g), daily[d]); });
+  if(m.zero && g !== 'day'){ /* keep empty buckets so gaps show as gaps */ }
+  const pts = order.map(k=>{ const a = buckets[k], v = m.agg === 'sum' ? trxSum(a) : m.agg === 'max' ? Math.max.apply(null, a) : m.agg === 'last' ? a[a.length - 1] : trxSum(a)/a.length; return {k, v, n:a.length}; });
+  return {g, pts, days};
+}
+
+// ---- charts: each returns SVG ----
+function trxChart(m, ser, W, sel, cmp){
+  const H = 176, L = m.type === 'span' ? 40 : 38, R = 8, Tp = 10, B = 22, w = W - L - R, h = H - Tp - B;
+  const pts = ser.pts, n = pts.length;
+  const vals = pts.map(p=> p.v), cvals = cmp ? cmp.map(p=> p.v) : [];
+  let max = Math.max.apply(null, vals.concat(cvals).concat([m.ref ? m.ref.v : 0, 0.0001])), min = m.type === 'line' ? Math.min.apply(null, vals.concat(cvals).concat(m.ref ? [m.ref.v] : [])) : Math.min(0, Math.min.apply(null, vals));
+  let steps = 4;
+  if(m.type === 'line'){ const pad = (max - min)*0.12 || Math.abs(max)*0.1 || 1; max += pad; min -= pad; if(min < 0 && Math.min.apply(null, vals) >= 0) min = 0; const st = trxStep((max - min)/3, m.clock); min = Math.floor(min/st + 1e-9)*st; const k = Math.max(3, Math.ceil((max - min)/st - 1e-9)); max = min + st*k; steps = k; }
+  else { max = trxNiceMax(max*1.05); if(m.type === 'bars' && m.unit === '' && max < 4) max = 4; }
+  if(m.signed && min < 0) min = -trxNiceMax(-min);
+  const rng = (max - min) || 1, y = v=> Tp + h - (v - min)/rng*h;
+  let s = '<svg class="trx-svg" viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="'+escapeHtml(m.label)+' chart" data-w="'+W+'">';
+  for(let i = 0; i <= steps; i++){ const v = min + rng*i/steps, yy = y(v); s += '<line x1="'+L+'" x2="'+(W - R)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" class="trx-grid"/><text x="'+(L - 5)+'" y="'+(yy + 3.5).toFixed(1)+'" text-anchor="end" class="trx-ax">'+escapeHtml(String(trxAxisFmt(m, v)))+'</text>'; }
+  if(m.signed && min < 0) s += '<line x1="'+L+'" x2="'+(W - R)+'" y1="'+y(0).toFixed(1)+'" y2="'+y(0).toFixed(1)+'" class="trx-zero"/>';
+  const band = w/Math.max(1, n), xc = i=> L + band*(i + 0.5);
+  const ticks = Math.min(n, 6), step = Math.max(1, Math.ceil(n/ticks));
+  for(let i = 0; i < n; i += step) s += '<text x="'+xc(i).toFixed(1)+'" y="'+(H - 6)+'" text-anchor="middle" class="trx-ax">'+trxLabel(pts[i].k, ser.g)+'</text>';
+  if(m.type === 'bars'){
+    const bw = Math.max(2, Math.min(30, band*0.72));
+    pts.forEach((p, i)=>{ const y0 = y(Math.max(0, min)), yv = y(p.v), top = Math.min(y0, yv), ht = Math.max(p.v !== 0 ? 2 : 0, Math.abs(yv - y0)); s += '<rect x="'+(xc(i) - bw/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+ht.toFixed(1)+'" rx="'+Math.min(3, bw/3).toFixed(1)+'" class="trx-bar'+(i === sel ? ' sel' : '')+(p.v < 0 ? ' neg' : '')+'"/>'; });
+    if(cmp) cmp.forEach((p, i)=>{ if(i < n) s += '<line x1="'+(xc(i) - bw/2 - 1).toFixed(1)+'" x2="'+(xc(i) + bw/2 + 1).toFixed(1)+'" y1="'+y(p.v).toFixed(1)+'" y2="'+y(p.v).toFixed(1)+'" class="trx-prev"/>'; });
+    const mean = trxSum(vals)/Math.max(1, n); if(n > 2 && mean > 0) s += '<line x1="'+L+'" x2="'+(W - R)+'" y1="'+y(mean).toFixed(1)+'" y2="'+y(mean).toFixed(1)+'" class="trx-avg"/>';
+  }else if(m.type === 'line' || m.type === 'pace'){
+    if(m.ref) s += '<line x1="'+L+'" x2="'+(W - R)+'" y1="'+y(m.ref.v).toFixed(1)+'" y2="'+y(m.ref.v).toFixed(1)+'" class="trx-ref"/><text x="'+(W - R - 2)+'" y="'+(y(m.ref.v) - 3).toFixed(1)+'" text-anchor="end" class="trx-ax">'+escapeHtml(m.ref.l)+'</text>';
+    const xi = i=> n === 1 ? L + w/2 : L + w*i/(n - 1), pl = (arr)=> arr.map((p, i)=> (i ? 'L' : 'M')+xi(i).toFixed(1)+' '+y(p.v).toFixed(1)).join(' ');
+    if(n > 1) s += '<path d="'+pl(pts)+' L'+xi(n - 1).toFixed(1)+' '+y(Math.max(min, 0)).toFixed(1)+' L'+xi(0).toFixed(1)+' '+y(Math.max(min, 0)).toFixed(1)+' Z" class="trx-area"/>';
+    if(cmp && cmp.length > 1) s += '<path d="'+cmp.slice(0, n).map((p, i)=> (i ? 'L' : 'M')+xi(i).toFixed(1)+' '+y(p.v).toFixed(1)).join(' ')+'" class="trx-cline"/>';
+    if(n > 1) s += '<path d="'+pl(pts)+'" class="trx-line"/>';
+    if(n <= 45) pts.forEach((p, i)=>{ s += '<circle cx="'+xi(i).toFixed(1)+'" cy="'+y(p.v).toFixed(1)+'" r="'+(i === sel ? 4.5 : 2.4)+'" class="trx-dot'+(i === sel ? ' sel' : '')+'"/>'; });
+    else if(sel != null && pts[sel]) s += '<circle cx="'+xi(sel).toFixed(1)+'" cy="'+y(pts[sel].v).toFixed(1)+'" r="4.5" class="trx-dot sel"/>';
+    const hi = vals.indexOf(Math.max.apply(null, vals)), lo = vals.indexOf(Math.min.apply(null, vals));
+    if(n > 3 && hi !== lo && !m.noMM){ const anc = i=> xi(i) > W - 56 ? 'end' : xi(i) < L + 40 ? 'start' : 'middle'; s += '<text x="'+xi(hi).toFixed(1)+'" y="'+(y(vals[hi]) - 7).toFixed(1)+'" text-anchor="'+anc(hi)+'" class="trx-mm">'+escapeHtml(String((m.valueFmt || m.fmt)(vals[hi])))+'</text><text x="'+xi(lo).toFixed(1)+'" y="'+(y(vals[lo]) + 15).toFixed(1)+'" text-anchor="'+anc(lo)+'" class="trx-mm">'+escapeHtml(String((m.valueFmt || m.fmt)(vals[lo])))+'</text>'; }
+    ser.xi = xi;
+  }
+  if(sel != null && pts[sel]){ const xx = (m.type === 'line' || m.type === 'pace') ? ser.xi(sel) : xc(sel); s += '<line x1="'+xx.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Tp + h)+'" class="trx-cross"/>'; }
+  return s + '<rect x="'+L+'" y="'+Tp+'" width="'+w+'" height="'+h+'" fill="transparent" class="trx-hit" data-l="'+L+'" data-w="'+w+'" data-n="'+n+'" data-line="'+((m.type === 'line' || m.type === 'pace') ? 1 : 0)+'"/></svg>';
+}
+function trxSpanChart(m, spans, from, to, W, sel){
+  const keys = Object.keys(spans).filter(d=> d >= from && d <= to).sort(), g = keys.length > 60 ? 'week' : 'day';
+  let items = keys.map(d=> ({k:d, a:spans[d][0], b:spans[d][1]}));
+  if(g === 'week'){ const by = {}; items.forEach(i=>{ const k = mondayOf(i.k); (by[k] = by[k] || []).push(i); }); items = Object.keys(by).sort().map(k=>({k, a:trxSum(by[k].map(x=> x.a))/by[k].length, b:trxSum(by[k].map(x=> x.b))/by[k].length})); }
+  if(!items.length) return {svg:'', items, g};
+  const H = 190, L = 42, R = 8, Tp = 10, B = 22, w = W - L - R, h = H - Tp - B;
+  let lo = Math.floor(Math.min.apply(null, items.map(i=> i.a))/60 - 0.5)*60, hi = Math.ceil(Math.max.apply(null, items.map(i=> i.b))/60 + 0.5)*60;
+  if(hi - lo < 240) hi = lo + 240;
+  const y = v=> Tp + (v - lo)/(hi - lo)*h, band = w/items.length, xc = i=> L + band*(i + 0.5), bw = Math.max(3, Math.min(24, band*0.7));
+  let s = '<svg class="trx-svg" viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="'+escapeHtml(m.label)+' chart">';
+  const hrStep = (hi - lo) > 600 ? 180 : 120;
+  for(let v = Math.ceil(lo/hrStep)*hrStep; v <= hi; v += hrStep) s += '<line x1="'+L+'" x2="'+(W - R)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" class="trx-grid"/><text x="'+(L - 5)+'" y="'+(y(v) + 3.5).toFixed(1)+'" text-anchor="end" class="trx-ax">'+trxClock(v)+'</text>';
+  const step = Math.max(1, Math.ceil(items.length/6));
+  for(let i = 0; i < items.length; i += step) s += '<text x="'+xc(i).toFixed(1)+'" y="'+(H - 6)+'" text-anchor="middle" class="trx-ax">'+trxLabel(items[i].k, g)+'</text>';
+  items.forEach((it, i)=>{ s += '<rect x="'+(xc(i) - bw/2).toFixed(1)+'" y="'+y(it.a).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(3, y(it.b) - y(it.a)).toFixed(1)+'" rx="3" class="trx-bar'+(i === sel ? ' sel' : '')+'"/>'; });
+  if(sel != null && items[sel]) s += '<line x1="'+xc(sel).toFixed(1)+'" x2="'+xc(sel).toFixed(1)+'" y1="'+Tp+'" y2="'+(Tp + h)+'" class="trx-cross"/>';
+  s += '<rect x="'+L+'" y="'+Tp+'" width="'+w+'" height="'+h+'" fill="transparent" class="trx-hit" data-l="'+L+'" data-w="'+w+'" data-n="'+items.length+'" data-line="0"/></svg>';
+  return {svg:s, items, g};
+}
+function trxHeat(m, daily, from, to, sel, W){
+  const start = mondayOf(from), weeks = Math.ceil((daysBetween(start, to) + 1)/7), vals = Object.keys(daily).filter(d=> d >= from && d <= to && daily[d] > 0).map(d=> daily[d]).sort((a, b)=> a - b);
+  const q = p=> vals.length ? vals[Math.min(vals.length - 1, Math.floor(p*vals.length))] : 0, cuts = [q(0.25), q(0.5), q(0.75)];
+  const lvl = v=> !(v > 0) ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4;
+  const cell = Math.max(9, Math.min(30, Math.floor(((W || 340) - 30)/Math.max(weeks, 1)) - 3));
+  let s = '<div class="trx-heat" style="--cell:'+cell+'px;grid-template-rows:repeat(7,'+cell+'px);grid-template-columns:14px repeat('+weeks+','+cell+'px);">'+['M','T','W','T','F','S','S'].map((x, r)=> '<span class="trx-wd" style="grid-column:1;grid-row:'+(r + 1)+';">'+x+'</span>').join('');
+  for(let c = 0; c < weeks; c++) for(let r = 0; r < 7; r++){ const d = addDays(start, c*7 + r), inR = d >= from && d <= to; s += inR ? '<button type="button" class="trx-cell l'+lvl(daily[d])+(d === sel ? ' sel' : '')+(d === todayStr() ? ' today' : '')+'" data-d="'+d+'" style="grid-column:'+(c + 2)+';grid-row:'+(r + 1)+';" aria-label="'+niceDate(d)+'"></button>' : '<i style="grid-column:'+(c + 2)+';grid-row:'+(r + 1)+';"></i>'; }
+  return s + '</div><div class="trx-hl"><span>Less</span><i class="trx-cell l0"></i><i class="trx-cell l1"></i><i class="trx-cell l2"></i><i class="trx-cell l3"></i><i class="trx-cell l4"></i><span>More</span></div>';
+}
+
+// ---- the panel ----
+function trxPaceSeries(){
+  const cur = finCurKey(), prev = finPrevYm(cur), om = finOthersMap();
+  const build = key=>{ const p = finPeriod(key), per = {}; spendTxns.forEach(t=>{ if(t.date && t.date >= p.start && t.date <= p.end) per[t.date] = (per[t.date] || 0) + t.amount - (om[t.id] || 0); }); const out = []; let run = 0; const last = Math.min(p.end, todayStr()); for(let d = p.start, i = 0; d <= p.end; d = addDays(d, 1), i++){ if(key === cur && d > last) break; run += per[d] || 0; out.push({k:d, v:run}); } return {p, out}; };
+  const a = build(cur), b = build(prev); return {cur:a, prev:b, curKey:cur, prevKey:prev};
+}
+function trxMount(el, tab){
+  const all = trxMake(), list = all[tab]; if(!list) return;
+  const ui = trxUI[tab] = trxUI[tab] || {}; let m = list.find(x=> x.id === ui.m) || list[0];
+  const rd = ui.r != null ? ui.r : 30, cmpOn = !!ui.c;
+  const W = Math.max(280, Math.round((el.clientWidth || el.parentNode.clientWidth || 340)));
+  const rr = m.type === 'pace' ? {from:todayStr(), to:todayStr(), days:1} : trxRange(m, rd, rd > 0 ? (ui.o || 0) : 0);
+  const noData = (m.type === 'rank') ? false : (m.type === 'span' ? !Object.keys(m.spans()).length : (m.type === 'pace' ? !spendTxns.length : !Object.keys(m.daily()).length));
+  const chips = list.map(x=> '<button type="button" class="chip-btn'+(x === m ? ' active' : '')+'" data-trx-m="'+x.id+'">'+x.label+'</button>').join('');
+  let picker = '';
+  if(m.picker === 'ex'){ const exs = trxExercises(), cur = trxUI.gymEx || (exs[0] || {}).id; picker = exs.length ? '<div class="chip-row trx-chips trx-sub" data-no-swipe>'+exs.map(x=> '<button type="button" class="chip-btn'+(x.id === cur ? ' active' : '')+'" data-trx-ex="'+x.id+'">'+escapeHtml(x.name)+'</button>').join('')+'</div>' : ''; }
+  const rangeRow = (m.type === 'pace') ? '' : '<div class="trx-ranges" data-no-swipe>'+TRX_RANGES.map(r=> '<button type="button" class="trx-rg'+(r[1] === rd ? ' active' : '')+'" data-trx-r="'+r[1]+'">'+r[0]+'</button>').join('')+((m.type === 'bars' || m.type === 'line') && rd > 0 ? '<button type="button" class="trx-rg trx-cmp'+(cmpOn ? ' active' : '')+'" data-trx-c="1">vs previous</button>' : '')+'</div>';
+  const pager = (m.type === 'pace' || !(rd > 0)) ? '' : (()=>{ const off = ui.o || 0, ks = Object.keys(m.daily ? m.daily() : {}).concat(m.spans ? Object.keys(m.spans()) : []).sort(), first = ks.length ? ks[0] : null, canBack = !!first && rr.from > first;
+    return '<div class="trx-pg" data-no-swipe><button type="button" class="trx-rg" data-trx-o="1"'+(canBack ? '' : ' disabled style="opacity:.35"')+' aria-label="Earlier">\u2039</button><b>'+(rr.from.slice(0,4) === rr.to.slice(0,4) ? shortDate(rr.from) : niceDate(rr.from))+' \u2013 '+(off ? shortDate(rr.to) : 'today')+'</b><button type="button" class="trx-rg" data-trx-o="-1"'+(off > 0 ? '' : ' disabled style="opacity:.35"')+' aria-label="Later">\u203a</button></div>'; })();
+  let body = '', read = '', stats = '', foot = '';
+  const ctx = {};
+  if(noData){ body = '<div class="tr-none">Nothing recorded for this yet.</div>'; }
+  else if(m.type === 'bars' || m.type === 'line'){
+    const ser = trxSeries(m, rr.from, rr.to); let cmp = null;
+    if(cmpOn && rd > 0){ const pf = addDays(rr.from, -rr.days), pt = addDays(rr.from, -1), ps = trxSeries(m, pf, pt); cmp = ps.g === ser.g ? ps.pts : null; }
+    ctx.ser = ser; ctx.cmp = cmp;
+    if(!ser.pts.length){ body = '<div class="tr-none">Nothing recorded in this period.</div>'; }
+    else{
+      let lastI = ser.pts.length - 1; if(m.zero) while(lastI > 0 && !(ser.pts[lastI].v > 0)) lastI--; const sel0 = ui.sel != null && ui.sel < ser.pts.length && ui.selM === m.id ? ui.sel : lastI;
+      ctx.sel = sel0; body = '<div class="trx-plot" data-no-swipe>'+trxChart(m, ser, W, sel0, cmp)+'</div>';
+      const vals = ser.pts.map(p=> p.v), tot = trxSum(vals), mean = tot/vals.length, f = m.valueFmt || m.fmt, nz = vals.filter(v=> v > 0);
+      const half = Math.floor(vals.length/2), a1 = half ? trxSum(vals.slice(0, half))/half : null, a2 = vals.length - half ? trxSum(vals.slice(half))/(vals.length - half) : null;
+      if(m.agg === 'sum') stats = [['Total', f(tot)], ['Average a '+(ser.g === 'day' ? 'day' : ser.g), f(mean)], ['Best '+ser.g, f(Math.max.apply(null, vals))]];
+      else stats = [['Average', f(mean)], ['Lowest', f(Math.min.apply(null, vals))], ['Highest', f(Math.max.apply(null, vals))]];
+      if(vals.length >= 4 && a1 != null && a1 !== 0){ const ch = (a2 - a1)/Math.abs(a1)*100; stats.push(['Trend, first half to second', (ch >= 0 ? '+' : '−')+Math.abs(Math.round(ch))+'%']); }
+    }
+  }else if(m.type === 'span'){
+    const spans = m.spans(), sp = trxSpanChart(m, spans, rr.from, rr.to, W, ui.sel != null && ui.selM === m.id ? ui.sel : null);
+    if(!sp.items.length) body = '<div class="tr-none">Nothing recorded in this period.</div>';
+    else{
+      ctx.span = sp; const sel0 = ui.sel != null && ui.selM === m.id && ui.sel < sp.items.length ? ui.sel : sp.items.length - 1; ctx.sel = sel0;
+      body = '<div class="trx-plot" data-no-swipe>'+trxSpanChart(m, spans, rr.from, rr.to, W, sel0).svg+'</div>';
+      const A = sp.items.map(i=> i.a), Bv = sp.items.map(i=> i.b), avg = a=> trxSum(a)/a.length;
+      stats = [[tab === 'sleep' ? 'Avg bedtime' : 'Avg in', trxClock(avg(A))], [tab === 'sleep' ? 'Avg wake-up' : 'Avg out', trxClock(avg(Bv))], [tab === 'sleep' ? 'Avg in bed' : 'Avg length', trxMins(avg(sp.items.map(i=> i.b - i.a)))]];
+    }
+  }else if(m.type === 'pace'){
+    const pc = trxPaceSeries(), cur = pc.cur.out, prv = pc.prev.out;
+    if(!cur.length) body = '<div class="tr-none">Nothing spent yet this period.</div>';
+    else{
+      const ser = {g:'day', pts:cur}, cmp = prv.slice(0, Math.max(cur.length, 1)), mm = Object.assign({}, m, {type:'line'});
+      ctx.ser = ser; ctx.cmp = prv; ctx.pace = pc; ctx.sel = ui.sel != null && ui.selM === m.id && ui.sel < cur.length ? ui.sel : cur.length - 1;
+      const fullPrev = prv.length ? prv : null; const longest = {g:'day', pts:(prv.length > cur.length ? prv.map((p, i)=> cur[i] || {k:p.k, v:null}) : cur)};
+      const plotSer = {g:'day', pts:cur}; ctx.plotPts = cur.length;
+      body = '<div class="trx-plot" data-no-swipe>'+trxChart(mm, plotSer, W, ctx.sel, prv.slice(0, cur.length))+'</div>';
+      const t1 = cur[cur.length - 1].v, t0 = prv[Math.min(prv.length, cur.length) - 1] ? prv[Math.min(prv.length, cur.length) - 1].v : null;
+      stats = [['So far', money(t1)], ['Same point last time', t0 != null ? money(t0) : '—'], ['Difference', t0 != null ? (t1 - t0 >= 0 ? '+' : '−')+money(Math.abs(t1 - t0)) : '—']];
+      foot = '<div class="stat-sub trx-note">Solid line: '+finPeriodLabel(pc.curKey)+'. Dashed: '+finPeriodLabel(pc.prevKey)+', up to the same day.</div>';
+    }
+  }else if(m.type === 'heat'){
+    const daily = m.daily(); ctx.daily = daily; ctx.heat = true;
+    const hr = rd > 0 ? rr : rr;
+    body = '<div class="trx-plot trx-heatwrap" data-no-swipe>'+trxHeat(m, daily, hr.from, hr.to, ui.selD, W)+'</div>';
+    const vs = Object.keys(daily).filter(d=> d >= hr.from && d <= hr.to && daily[d] > 0).map(d=> daily[d]);
+    stats = [['Days with something', String(vs.length)+' of '+hr.days], ['Busiest day', vs.length ? m.fmt(Math.max.apply(null, vs)) : '—'], ['Average, when on', vs.length ? m.fmt(trxSum(vs)/vs.length) : '—']];
+  }else if(m.type === 'rank'){
+    const rows = m.rank(rr.from, rr.to).sort((a, b)=> b.v - a.v), top = rows.slice(0, 8), mx = top.length ? top[0].v : 1, tot = trxSum(rows.map(r=> r.v));
+    body = rows.length ? '<div class="trx-rank">'+top.map(r=> '<div class="trx-rk"'+(m.goto && r.id ? ' data-trx-slice="'+r.id+'" role="button" tabindex="0"' : '')+'><span class="trx-rn">'+escapeHtml(r.name)+'</span><span class="trx-rb"><i style="width:'+Math.max(2, r.v/mx*100)+'%;'+(r.color ? 'background:'+r.color : '')+'"></i></span><b>'+m.fmt(r.v)+'</b>'+(tot > 0 ? '<em>'+Math.round(r.v/tot*100)+'%</em>' : '')+'</div>').join('')+'</div>' : '<div class="tr-none">Nothing recorded in this period.</div>';
+    if(rows.length) stats = [['Total', m.fmt(tot)], ['Top', top[0].name], ['Items', String(rows.length)]];
+    if(rows.length) foot = '<div class="stat-sub trx-note">Percentages are each one’s share of the total for the period.</div>';
+  }
+  const readHtml = (m.type === 'bars' || m.type === 'line' || m.type === 'span' || m.type === 'pace' || m.type === 'heat') && !noData ? '<div class="trx-read" aria-live="polite"><b></b><span></span><em></em></div>' : '';
+  el.innerHTML = '<div class="chip-row trx-chips" data-no-swipe>'+chips+'</div>'+rangeRow+pager+readHtml+body+picker+(m.hint ? '<div class="stat-sub trx-note">'+m.hint+'</div>' : '')+foot+(stats ? '<div class="tr-stats trx-stats">'+stats.map(x=> '<div><b>'+escapeHtml(String(x[1]))+'</b><span>'+x[0]+'</span></div>').join('')+'</div>' : '');
+  // ---- readout and touch ----
+  const rd0 = el.querySelector('.trx-read');
+  const show = (i)=>{
+    if(!rd0) return;
+    let big = '', lab = '', ex = '';
+    if(ctx.span){ const it = ctx.span.items[i]; if(!it) return; big = trxClock(it.a)+' → '+trxClock(it.b); lab = trxLong(it.k, ctx.span.g); ex = trxMins(it.b - it.a); }
+    else if(ctx.ser){ const p = ctx.ser.pts[i]; if(!p) return; const f = m.valueFmt || m.fmt; big = p.v == null ? '—' : f(p.v); lab = trxLong(p.k, ctx.ser.g); const c = ctx.cmp && ctx.cmp[i]; ex = c && c.v != null ? 'before: '+f(c.v) : (m.agg === 'sum' && ctx.ser.g !== 'day' ? p.n+' days' : ''); }
+    rd0.querySelector('b').textContent = big; rd0.querySelector('span').textContent = lab; rd0.querySelector('em').textContent = ex;
+  };
+  if(rd0 && !ctx.heat) show(ctx.sel);
+  if(rd0 && ctx.heat){ rd0.querySelector('b').textContent = 'Tap a day'; rd0.querySelector('span').textContent = ''; rd0.querySelector('em').textContent = ''; }
+  const hit = el.querySelector('.trx-hit');
+  if(hit){
+    const svg = hit.ownerSVGElement, nPts = +hit.dataset.n, line = hit.dataset.line === '1', L = +hit.dataset.l, wd = +hit.dataset.w;
+    const idxAt = ev=>{ const r = svg.getBoundingClientRect(), sc = (+svg.dataset.w || W)/r.width, x = (ev.clientX - r.left)*sc - L; return Math.max(0, Math.min(nPts - 1, line ? (nPts === 1 ? 0 : Math.round(x/wd*(nPts - 1))) : Math.floor(x/(wd/nPts)))); };
+    let down = false;
+    const upd = (i)=>{ ui.sel = i; ui.selM = m.id; trxSaveUI(); show(i); const plot = el.querySelector('.trx-plot'); if(ctx.span){ plot.innerHTML = trxSpanChart(m, m.spans(), rr.from, rr.to, W, i).svg; } else if(ctx.ser){ plot.innerHTML = trxChart(mm2(), ctx.ser, W, i, ctx.cmp && m.type !== 'pace' ? ctx.cmp : (m.type === 'pace' ? ctx.cmp.slice(0, ctx.ser.pts.length) : null)); } rebind(); };
+    const mm2 = ()=> m.type === 'pace' ? Object.assign({}, m, {type:'line'}) : m;
+    const rebind = ()=>{ const h2 = el.querySelector('.trx-hit'); if(!h2) return; ['pointerdown','pointermove'].forEach(t=> h2.addEventListener(t, ev=>{ if(t === 'pointerdown'){ down = true; try{ h2.setPointerCapture(ev.pointerId); }catch(e){} } if(!down && ev.pointerType === 'touch') return; upd(idxAt(ev)); })); ['pointerup','pointercancel'].forEach(t=> h2.addEventListener(t, ()=>{ down = false; })); };
+    rebind();
+  }
+  el.querySelectorAll('.trx-cell[data-d]').forEach(c=> c.addEventListener('click', ()=>{ const d = c.dataset.d, v = ctx.daily[d]; ui.selD = d; trxSaveUI(); el.querySelectorAll('.trx-cell.sel').forEach(x=> x.classList.remove('sel')); c.classList.add('sel'); rd0.querySelector('b').textContent = v > 0 ? m.fmt(v) : 'Nothing'; rd0.querySelector('span').textContent = niceDate(d); rd0.querySelector('em').innerHTML = ''; if(tab !== 'sleep' && tab !== 'spend' && tab !== 'driving' && tab !== 'gym'){ const b = document.createElement('button'); b.type = 'button'; b.className = 'w-link'; b.textContent = 'Open day'; b.addEventListener('click', ()=> openDayModal(d)); rd0.querySelector('em').appendChild(b); } }));
+  el.querySelectorAll('[data-trx-m]').forEach(b=> b.addEventListener('click', ()=>{ ui.m = b.dataset.trxM; ui.sel = null; ui.selD = null; trxSaveUI(); trxMount(el, tab); }));
+  el.querySelectorAll('[data-trx-r]').forEach(b=> b.addEventListener('click', ()=>{ ui.r = +b.dataset.trxR; ui.o = 0; ui.sel = null; trxSaveUI(); trxMount(el, tab); }));
+  el.querySelectorAll('[data-trx-o]').forEach(b=> b.addEventListener('click', ()=>{ if(b.disabled) return; ui.o = Math.max(0, (ui.o || 0) + (+b.dataset.trxO)); ui.sel = null; trxSaveUI(); trxMount(el, tab); }));
+  el.querySelectorAll('[data-trx-c]').forEach(b=> b.addEventListener('click', ()=>{ ui.c = !ui.c; trxSaveUI(); trxMount(el, tab); }));
+  el.querySelectorAll('[data-trx-ex]').forEach(b=> b.addEventListener('click', ()=>{ trxUI.gymEx = b.dataset.trxEx; ui.sel = null; trxSaveUI(); trxMount(el, tab); }));
+  el.querySelectorAll('[data-trx-slice]').forEach(b=> b.addEventListener('click', ()=>{ spendFilter = b.dataset.trxSlice === '_' ? null : b.dataset.trxSlice; spendMonth = finCurKey(); finTab = 'spend'; goToView('budget:spend'); }));
+}
 function renderTrends(){
   const box = document.getElementById('trendsBody');
   if(!box) return;
@@ -8797,6 +9241,7 @@ function renderTrends(){
     '</section>';
   const none = (msg, goto, btn)=> '<div class="tr-none">'+msg+(goto ? ' <button type="button" class="w-link" data-tr-go="'+goto+'">'+btn+'</button>' : '')+'</div>';
   const out = {};
+  const trBars = ()=> '<div class="trx" data-trx="@@"></div>';       // the interactive explorer replaces the fixed bar charts below
 
   // ---- Work: shifts, clock in and clock out ----
   const wk0 = mondayOf(today), weeks = [];
@@ -8875,6 +9320,9 @@ function renderTrends(){
       '<div class="chip-row tr-tabs" style="margin-bottom:6px;">'+Object.keys(labels).map(k=> '<button type="button" class="chip-btn'+(k === trendsSplit ? ' active' : '')+'" data-tr-split="'+k+'">'+labels[k]+'</button>').join('')+'</div>'+
       (sp.total > 0 ? '<div class="tr-pie">'+trDonut(sp.slices, sp.total)+'<div class="tr-legend">'+sp.slices.slice(0, 8).map(x=> '<button type="button" class="tr-lg" data-tr-slice="'+x.id+'"><i style="background:'+x.color+'"></i><span>'+escapeHtml(x.name)+'</span><b>'+money(x.value)+'</b><em>'+Math.round(x.value/sp.total*100)+'%</em></button>').join('')+'</div></div>' : none('Nothing spent in this period yet.', 'budget:spend', 'Add a payment'))+'</section>';
     window.__trSplitMonths = periods[trendsSplit] || periods.month; }
+  // ---- Money: how the portfolio has moved ----
+  { const pf = finPortfolio();
+    out['money'] = section('Money', 'budget:invest', finHoldings.length ? trxGBP(pf.value) : '', 'portfolio value now'+(pf.gain != null ? ', '+(pf.gain >= 0 ? 'up ' : 'down ')+trxGBP(Math.abs(pf.gain))+' on what you paid in' : ''), '<div class="trx" data-trx="@@"></div>', finHoldings.length ? [['Paid in', trxGBP(pf.put)], ['Holdings', String(pf.count)], ['In savings', trxGBP(pf.sav)]] : null); }
   // ---- Totals ----
   const d = computeTrendsData();
   const rows = [
@@ -8884,9 +9332,10 @@ function renderTrends(){
     ['Expenses logged', money(expenses.reduce((a,e)=> a + e.amount, 0))],
     ['To-dos completed', String(todos.filter(t=> t.kind === 'task' && t.done).length)]
   ];
-  out['totals'] = ('<section class="tr"><div class="tr-h"><span>Totals since 1 July</span></div>'+rows.map(r=> '<div class="trend-row"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('')+'</section>');
+  out['totals'] = ('<section class="tr"><div class="tr-h"><span>Totals since 1 July</span></div>'+rows.map(r=> '<div class="trend-row"><span>'+r[0]+'</span><strong>'+r[1]+'</strong></div>').join('')+'<div class="trx" data-trx="totals" style="margin-top:12px;"></div></section>');
+  Object.keys(out).forEach(k=>{ out[k] = out[k].replace('data-trx="@@"', 'data-trx="'+k+'"'); });
 
-  const tabs = [['work','Work'],['sleep','Sleep'],['driving','Driving'],['away','Away'],['gym','Gym'],['spend','Spending'],['split','Where it goes'],['totals','Totals']];
+  const tabs = [['work','Work'],['sleep','Sleep'],['driving','Driving'],['away','Away'],['gym','Gym'],['spend','Spending'],['split','Where it goes'],['money','Money'],['totals','Totals']];
   if(!out[trendsTab]) trendsTab = 'work';
   const trDir = window.__trDir || 0; window.__trDir = 0;
   box.innerHTML = '<div class="tabs-s scroll" id="trTabs">'+tabs.map(x=> '<button type="button" class="tab-s'+(x[0] === trendsTab ? ' active' : '')+'" data-tr-tab="'+x[0]+'"><span>'+x[1]+'</span></button>').join('')+'</div>'+out[trendsTab];
@@ -8897,6 +9346,7 @@ function renderTrends(){
   box.querySelectorAll('[data-tr-split]').forEach(b=> b.addEventListener('click', ()=>{ trendsSplit = b.dataset.trSplit; renderTrends(); }));
   box.querySelectorAll('[data-tr-slice]').forEach(b=> b.addEventListener('click', ()=>{ spendFilter = b.dataset.trSlice === '_' ? null : b.dataset.trSlice; spendMonth = (window.__trSplitMonths || [ym])[0]; finTab = 'spend'; goToView('budget:spend'); }));
   box.querySelectorAll('[data-tr-go]').forEach(el=> el.addEventListener('click', ()=> goToView(el.dataset.trGo)));
+  box.querySelectorAll('.trx').forEach(el=>{ try{ trxMount(el, el.dataset.trx); }catch(e){ console.error('trends chart', e); el.innerHTML = '<div class="tr-none">This chart could not load.</div>'; } });
 
 
   box.querySelectorAll('.tr-col[data-tip]').forEach(col=>{ const show = ()=>{ const sec = col.closest('section'); sec.querySelectorAll('.tr-col').forEach(c=> c.classList.remove('sel')); col.classList.add('sel'); const tip = sec.querySelector('.tr-tip'); if(tip) tip.textContent = col.dataset.tip; }; col.addEventListener('click', show); col.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); show(); } }); });
@@ -9332,7 +9782,7 @@ let spendMonth = null, spendEditing = false, spendFilter = null, spendOpen = nul
 let finHoldings = [], finDD = [], finIncome = [], finOwed = [], finPeople = [], finSettings = {avKey:''};
 let finPrices = {}, finSnap = [];        // prices and the value history stay on this device
 let finTab = 'overview', finShowPaid = false, finOpenItem = null, finPriceBusy = false, finPriceMsg = '';
-const APP_VERSION = 'v22.7';
+const APP_VERSION = 'v23.1';
 let settingsPage = null;
 let autoMeta = {home:null, radius:400, tripStart:null, sleepStart:null, lastAway:null, lastTrip:null, lastSleep:null}, mileageDrafts = [], sleepLog = [];
 let syncAuth = null, syncNeedsSignIn = false, syncAuthPassword = '', syncConfig = null;
