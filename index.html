@@ -1548,6 +1548,23 @@ input[type="time"]::-webkit-calendar-picker-indicator,input[type="date"]::-webki
 .dm-title-row .dm-date-input{flex:1 1 0;width:auto;min-width:0;max-width:180px;padding-left:8px;padding-right:6px;}
 .dm-range-inline.show{display:contents;}
 .dm-range-dash{flex:none;}
+
+/* plain look: text and hairlines instead of pills and stacked boxes */
+.la-r1 .pill,.fm-pills .pill{background:none;color:var(--home);height:auto;min-height:44px;padding:0 2px;border-radius:0;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.la-r1 .pill::after,.fm-pills .pill::after{display:none;}
+.fm-pills{display:flex;gap:22px;margin:0 0 4px;}
+.lg-acct{border-bottom:0;border-radius:12px 12px 0 0;margin-bottom:0;}
+.sp-addcard{border-top:0;border-radius:0 0 12px 12px;padding-top:2px;}
+#lgFilters{gap:20px;}
+#lgFilters .chip-btn{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 1px;min-height:44px;color:var(--ink-soft);font-weight:600;font-size:13px;}
+#lgFilters .chip-btn.active{background:none;color:var(--ink);border-bottom-color:var(--home);}
+button.fm-row{margin-bottom:0;border-radius:0;border-bottom-width:0;}
+button.fm-row:first-of-type{border-radius:12px 12px 0 0;}
+button.fm-row:last-of-type{border-radius:0 0 12px 12px;border-bottom-width:1px;margin-bottom:12px;}
+button.fm-row:only-of-type{border-radius:12px;}
+.dash-list{gap:0 !important;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.dash-list > .w{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;}
+.dash-list > .w + .w{border-top:1px solid var(--line) !important;}
 </style>
 </head>
 <body data-view="calendar" class="booting">
@@ -5716,10 +5733,10 @@ function renderSummary(){
         (pend.length
           ? '<div class="w w-todos" role="button" tabindex="0" data-sum-go="todo"><div class="w-t"><span>To-dos</span><b class="w-count">'+pend.length+'</b></div>'+bullets+'</div>'
           : '<div class="w n add w-todos0" role="button" tabindex="0" data-sum-add><span class="n-l">To-dos</span><b class="n-v">Add</b></div>')+
-        N('Finance', acct ? m0(acct.value) : 'Set', 'data-sum-go="budget"', acct ? '' : ' add', ([pf.priced || pf.value > 0 ? 'portfolio '+hide(m0(pf.value)) : '', rentSet ? 'rent owed '+m0(owed.total) : ''].filter(Boolean).join('<br>')) || 'no portfolio yet')+
+        N('Finance', acct ? m0(acct.value) : 'Set', 'data-sum-go="budget"', acct ? '' : ' add', ([pf.priced || pf.value > 0 ? 'portfolio '+hide(m0(pf.value)) : '', rentSet && owed.total > 0 ? 'rent '+m0(owed.total) : ''].filter(Boolean).join(' \u00b7 ')))+
         N('To claim', claim.length ? money(claimTot) : '\u00a30', 'data-sum-go="expenses"', claim.length ? ' one' : ' dim one')+
-        N('Van', odo ? fmtMi(odo.estimate) : 'Set', 'data-sum-go="'+(odo ? 'mileage' : 'settings:workhome')+'"', odo ? '' : ' add', driveMins > 0 ? (driveMins < 60 ? driveMins+'m' : Math.floor(driveMins/60)+'h '+pad(driveMins%60)+'m')+' driving this week' : 'no driving this week')+
-        N('Sleep', bedLast ? autoMins(bedLast) : (hasSleep ? '\u2014' : 'Set up'), hasSleep ? 'data-sum-sleep' : 'data-sum-go="settings:automations"', hasSleep ? '' : ' add', sleepAvg ? 'avg '+autoMins(sleepAvg) : (hasSleep ? 'last night' : ''))+
+        N('Van', odo ? fmtMi(odo.estimate) : 'Set', 'data-sum-go="'+(odo ? 'mileage' : 'settings:workhome')+'"', odo ? '' : ' add', driveMins > 0 ? (driveMins < 60 ? driveMins+'m' : Math.floor(driveMins/60)+'h '+pad(driveMins%60)+'m')+' this week' : '')+
+        N('Sleep', bedLast ? autoMins(bedLast) : (hasSleep ? '\u2014' : 'Set up'), hasSleep ? 'data-sum-sleep' : 'data-sum-go="settings:automations"', hasSleep ? '' : ' add', sleepAvg ? 'avg '+autoMins(sleepAvg) : '')+
         (travelEnabled ? N('Travel', 'Open', 'data-sum-go="travel"', ' dim', 'places and trips') : '')+
       '</div></div></div>';
   box.querySelectorAll('[data-sum-day]').forEach(el=> el.addEventListener('click', ()=> goToCalendarDate(today)));
@@ -6399,7 +6416,7 @@ function finLooseMonth(ym, carry){
     if(c.id === 'other') return;
     const viaTx = st.by[c.id] || 0; assigned += viaTx;
     if(c.id === 'investing') return;
-    const L = c.budget || 0, S = c.id === 'bills' ? mp.billsSpent : viaTx;
+    const L = c.budget || 0, S = c.id === 'bills' ? mp.billsSpent : finR2(viaTx - (mp.credBy[c.id] || 0));
     env.push({c, L, S, left:finR2(L - S)}); if(S > L) overspend += S - L;
   });
   const spentLC = finR2(st.spent - assigned), unalloc = finR2((mp.income - mp.oneOffAll) - mp.budget);      // pay not given to a budget
@@ -6448,6 +6465,8 @@ function finInvScheduled(ym){
   finHoldings.forEach(h=>{ const r = h.recur; if(!r || r.active === false || !(r.amount > 0) || !r.date) return; finOccurrences(r, ym).forEach(()=>{ t += r.amount; }); });
   return finR2(t);
 }
+// which spend types money in can be given to
+function finCreditable(id){ return !!id && id !== 'other' && id !== 'investing' && id !== 'bills' && spendCatList().some(c=> c.id === id); }
 function finMonthPlan(ym){
   const today = todayStr(), st = spendStats(ym);
   let income = finMonthTotal(finIncome, ym); const bills = finMonthTotal(finDD, ym);
@@ -6455,7 +6474,12 @@ function finMonthPlan(ym){
   finIncome.forEach(it=> finOccurrences(it, ym).forEach(d=>{ if(d <= today) incomeSoFar += it.amount; }));
   const oneOff = finIn.filter(i=> i.date && finKeyOf(i.date) === ym);
   oneOff.forEach(i=>{ income += i.amount; if(i.date <= today) incomeSoFar += i.amount; });
-  const oneOffAll = finR2(oneOff.reduce((a, i)=> a + i.amount, 0)), oneOffNow = finR2(oneOff.filter(i=> i.date <= today).reduce((a, i)=> a + i.amount, 0));
+  // money in that you gave to a spend type (a refund, a friend paying you back for shopping) comes off that type's spending instead of adding to Loose change; only what that type has really spent can come off
+  const credIn = {}; oneOff.forEach(i=>{ if(i.cat && i.date <= today && finCreditable(i.cat)) credIn[i.cat] = (credIn[i.cat] || 0) + i.amount; });
+  const credBy = {}; let creditApplied = 0;
+  Object.keys(credIn).forEach(c=>{ const a = finR2(Math.min(credIn[c], st.by[c] || 0)); if(a > 0){ credBy[c] = a; creditApplied += a; } });
+  creditApplied = finR2(creditApplied); income -= creditApplied; incomeSoFar -= creditApplied;
+  const oneOffAll = finR2(oneOff.reduce((a, i)=> a + i.amount, 0) - creditApplied), oneOffNow = finR2(oneOff.filter(i=> i.date <= today).reduce((a, i)=> a + i.amount, 0) - creditApplied);
   let repaid = 0, lent = 0;                      // money you fronted for others, and what they have paid back (counted on the day it arrives)
   finOwed.forEach(o=>{ o.people.forEach(pp=>{ if(o.date && finKeyOf(o.date) === ym) lent += pp.share; if(pp.paid && pp.paidDate && pp.paidDate <= today && finKeyOf(pp.paidDate) === ym) repaid += pp.share; }); });
   finDD.forEach(it=> finOccurrences(it, ym).forEach(d=>{ if(d <= today && finDDPaid(it, d)) billsPaid += it.amount; }));
@@ -6463,12 +6487,12 @@ function finMonthPlan(ym){
   const rentEst = 0;                                                              // rent is an ordinary bill now: add it to your bills
   const rentPaid = finR2(st.tx.filter(t=> t.src === 'rent').reduce((a,t)=> a + t.amount, 0));
   const invSched = finInvScheduled(ym), invActual = finR2(st.tx.filter(t=> t.src === 'invest').reduce((a,t)=> a + t.amount, 0)), invested = finR2(Math.max(invSched, invActual));
-  const rent = Math.max(rentEst, rentPaid), spent = finR2(st.spent - rentPaid - invActual);
+  const rent = Math.max(rentEst, rentPaid), spent = finR2(st.spent - rentPaid - invActual - creditApplied);
   const out = finR2(bills + rent + invested + spent);
   const budgetVar = spendCatList().filter(c=> c.id !== 'other' && c.id !== 'investing').reduce((a,c)=> a + (c.budget || 0), 0);
   const billsPlanned = finR2(bills + rentPaid);
   return {ym, income:finR2(income), incomeSoFar:finR2(incomeSoFar), bills:finR2(bills), billsPaid:finR2(billsPaid), rentEst, rentPaid, rent, spent, invested, invSched, invActual, out, left:finR2(income - out),
-    budgetVar, billsPlanned, budget:finR2(budgetVar + invested), spentAll:finR2(st.spent + billsPaid), billsSpent:finR2(billsPaid + (st.by.bills || 0)), oneOffAll, oneOffNow, repaid:finR2(repaid), lent:finR2(lent), st};
+    budgetVar, billsPlanned, budget:finR2(budgetVar + invested), spentAll:finR2(st.spent + billsPaid - creditApplied), credBy, creditApplied, billsSpent:finR2(billsPaid + (st.by.bills || 0)), oneOffAll, oneOffNow, repaid:finR2(repaid), lent:finR2(lent), st};
 }
 // the spending account: what you tell it, then income, bills and spending move it
 const finMonthsFrom = (a, b)=>{ const out = []; let ym = a, g = 0; while(ym <= b && g++ < 600){ out.push(ym); const [y, m] = ym.split('-').map(Number), d = new Date(y, m, 1); ym = d.getFullYear()+'-'+pad(d.getMonth()+1); } return out; };
@@ -6476,24 +6500,29 @@ function finAccount(){
   const a = finSettings.acct;
   if(!a || typeof a.bal !== 'number' || !a.date) return null;
   const today = todayStr(), stamp = a.date+' '+(a.time || '00:00');
-  let inn = 0, out = 0;
+  let inn = 0, out = 0; const lines = [];                                       // every item that moved it, so it can be matched against the bank
   finMonthsFrom(a.date.slice(0,7), today.slice(0,7)).forEach(ym=>{
-    finIncome.forEach(it=> finOccCal(it, ym).forEach(d=>{ if(d > a.date && d <= today) inn += it.amount; }));
-    finDD.forEach(it=> finOccCal(it, ym).forEach(d=>{ if(d > a.date && d <= today && finDDPaid(it, d)) out += it.amount; }));
+    finIncome.forEach(it=> finOccCal(it, ym).forEach(d=>{ if(d > a.date && d <= today){ inn += it.amount; lines.push({d, t:it.name, a:it.amount, k:'Income'}); } }));
+    finDD.forEach(it=> finOccCal(it, ym).forEach(d=>{ if(d > a.date && d <= today && finDDPaid(it, d)){ out += it.amount; lines.push({d, t:it.name, a:-it.amount, k:'Bill'}); } }));
   });
   const skip = new Set(a.skip || []);                                           // already entered when you typed the balance: already in it
-  spendTxns.forEach(t=>{ if(t.date && t.date <= today && !skip.has(t.id) && (t.date+' '+(t.time || '23:59')) > stamp) out += t.amount; });
-  finIn.forEach(i=>{ if(i.date && i.date <= today && !skip.has('i:'+i.id) && (i.date+' '+(i.time || '00:00')) > stamp) inn += i.amount; });
-  finOwed.forEach(o=> o.people.forEach(pp=>{ if(pp.paid && pp.paidDate && pp.paidDate <= today && (pp.paidDate+' '+(pp.paidTime || '00:00')) > stamp) inn += pp.share; }));
-  return {value:finR2(a.bal + inn - out), set:a.bal, since:a.date, inn:finR2(inn), out:finR2(out)};
+  spendTxns.forEach(t=>{ if(t.date && t.date <= today && !skip.has(t.id) && (t.date+' '+(t.time || '23:59')) > stamp){ out += t.amount; lines.push({d:t.date, tm:t.time || '', t:t.merchant, a:-t.amount, k:'Payment'}); } });
+  finIn.forEach(i=>{ if(i.date && i.date <= today && !skip.has('i:'+i.id) && (i.date+' '+(i.time || '00:00')) > stamp){ inn += i.amount; lines.push({d:i.date, tm:i.time || '', t:i.desc || 'Money in', a:i.amount, k:'Money in'}); } });
+  finOwed.forEach(o=> o.people.forEach(pp=>{ if(pp.paid && pp.paidDate && pp.paidDate <= today && (pp.paidDate+' '+(pp.paidTime || '00:00')) > stamp){ inn += pp.share; lines.push({d:pp.paidDate, tm:pp.paidTime || '', t:pp.name+' paid back', a:pp.share, k:'Paid back'}); } }));
+  lines.sort((x, y)=> (y.d+(y.tm || '')).localeCompare(x.d+(x.tm || '')));
+  return {value:finR2(a.bal + inn - out), set:a.bal, since:a.date, sinceT:a.time || '', inn:finR2(inn), out:finR2(out), lines};
 }
 function finOpenAcctSheet(){
   openSheet('Spending account');
   const a = finAccount(), body = document.getElementById('sheetBody');
-  body.innerHTML = '<div class="stat-sub" style="margin:0 0 10px;">Type what the account shows. Your income, bills and spending then move it.</div>'+
+  body.innerHTML = ''+
     '<label class="ff"><span>Balance now (\u00a3)</span><input type="text" inputmode="decimal" id="acctBal" autocomplete="off" value="'+(a ? a.value : '')+'"></label>'+
     '<div class="stat-sub" id="acctErr" style="color:var(--danger);margin:6px 0 0;"></div>'+
-    (a ? '<div class="stat-sub" style="margin:8px 0 0;">Since '+niceDate(a.since)+': in '+money(a.inn)+', out '+money(a.out)+'.</div>' : '')+
+    (a ? '<div class="stat-sub" style="margin:8px 0 0;">Since '+niceDate(a.since)+': in '+money(a.inn)+', out '+money(a.out)+'.</div>'+
+      '<div class="card" style="margin:12px 0 0;"><div class="fm-top"><span class="fm-l">Check against your bank</span></div><label class="ff"><span>What your bank shows now (\u00a3)</span><input type="text" inputmode="decimal" id="acctBank" autocomplete="off" placeholder="e.g. 826.37"></label>'+
+      '<div id="acctDiff" class="stat-sub" style="margin:6px 0 0;">Home Base <b>'+money(a.value)+'</b></div>'+
+      '<details style="margin-top:8px;"><summary class="stat-sub" style="cursor:pointer;min-height:32px;">Everything counted since you set '+money(a.set)+' on '+niceDate(a.since)+(a.sinceT ? ' at '+a.sinceT : '')+' ('+a.lines.length+')</summary>'+
+      '<div style="max-height:260px;overflow:auto;margin-top:6px;">'+a.lines.map(l=> '<div class="lg-row" style="min-height:0;padding:6px 0;"><span class="lg-d">'+shortDate(l.d)+'</span><div class="lg-m"><div class="lg-t">'+escapeHtml(l.t)+'</div><div class="lg-s">'+l.k+(l.tm ? '\u2003'+l.tm : '')+'</div></div><div class="lg-r"><span class="lg-a '+(l.a < 0 ? 'out' : 'in')+'">'+(l.a < 0 ? '\u2212' : '+')+money(Math.abs(l.a))+'</span></div></div>').join('')+'</div></details></div>' : '')+
     '<div class="fin-edit-row" style="margin-top:12px;"><button type="button" class="btn small" id="acctSave">Save</button>'+(a ? '<button type="button" class="btn secondary small" id="acctClear">Remove</button>' : '')+'</div>';
   const save = async ()=>{
     const err = document.getElementById('acctErr'), v = finParseMoney(document.getElementById('acctBal').value);
@@ -6510,6 +6539,13 @@ function finOpenAcctSheet(){
     showToast('Balance saved: '+money(v)+'.');
   };
   document.getElementById('acctSave').addEventListener('click', save);
+  const bk = document.getElementById('acctBank');
+  if(bk && a) bk.addEventListener('input', ()=>{
+    const v = finParseMoney(bk.value), out = document.getElementById('acctDiff'); if(!out) return;
+    if(v === null){ out.innerHTML = 'Home Base <b>'+money(a.value)+'</b>'; return; }
+    const diff = finR2(a.value - v);
+    out.innerHTML = Math.abs(diff) < 0.005 ? 'Home Base <b>'+money(a.value)+'</b> \u00b7 <b style="color:var(--home);">matches</b>' : 'Home Base <b>'+money(a.value)+'</b> \u00b7 bank <b>'+money(v)+'</b> \u00b7 <b style="color:var(--danger);">'+money(Math.abs(diff))+(diff > 0 ? ' too high</b>: a payment or bill is missing' : ' too low</b>: money in is missing or counted twice');
+  });
   document.getElementById('acctBal').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); save(); } });
   const clr = document.getElementById('acctClear');
   if(clr) clr.addEventListener('click', async ()=>{ const f = Object.assign({}, finSettings); delete f.acct; finSettings = f; await saveKey('fin-settings', finSettings); closeSheet(); renderBudget(); });
@@ -6556,9 +6592,9 @@ function renderFinDashboard(box){
     '<div class="fs-foot"><span class="stat-sub" style="margin:0;">'+(hasB ? (leftB >= 0 ? money(leftB)+' left in budgets' : '<b class="sum-over">'+money(-leftB)+' over budgets</b>') : 'No budgets set yet')+(lcState.hide ? '' : '\u2003loose change '+(lcv < 0 ? '\u2212' : '')+money(Math.abs(lcv)))+'</span><button type="button" class="fm-link" data-fin-budgets>Budgets</button></div></div>';
   const owedNow = finOwedUnpaid(), people = new Set();
   finOwed.forEach(o=> o.people.forEach(p=>{ if(!p.paid) people.add(p.name); }));
-  if(RATE_HOME > 0 || RATE_AWAY > 0) h += '<button type="button" class="fm-row" data-fin-rent><span>Rent owed</span><b>'+money(computeOwed().total)+'</b><span class="stat-sub" style="margin:0;">details \u203a</span></button>';
-  if(owedNow > 0) h += '<button type="button" class="fm-row" data-fin-owed><span>Owed to you</span><b>'+money(owedNow)+'</b><span class="stat-sub" style="margin:0;">'+people.size+' '+(people.size === 1 ? 'person' : 'people')+' \u203a</span></button>';
-  else if(finOwed.length) h += '<button type="button" class="fm-row" data-fin-owed><span>Owed to you</span><b>\u00a30.00</b><span class="stat-sub" style="margin:0;">all settled \u203a</span></button>';
+  if(RATE_HOME > 0 || RATE_AWAY > 0) h += '<button type="button" class="fm-row" data-fin-rent><span>Rent owed</span><b>'+money(computeOwed().total)+'</b><span class="sum-k">\u203a</span></button>';
+  if(owedNow > 0) h += '<button type="button" class="fm-row" data-fin-owed><span>Owed to you</span><b>'+money(owedNow)+'</b><span class="stat-sub" style="margin:0;">'+people.size+' '+(people.size === 1 ? 'person' : 'people')+'</span></button>';
+  else if(finOwed.length) h += '<button type="button" class="fm-row" data-fin-owed><span>Owed to you</span><b>\u00a30.00</b><span class="sum-k">\u203a</span></button>';
   // ---- portfolio ----
   h += '<div class="card tap fp" data-fin-tab="invest" data-pf><div class="fm-top"><span class="fm-l">Portfolio</span><span class="sum-k">\u203a</span></div>';
   if(pf.priced || acct){
@@ -6604,7 +6640,7 @@ function finCatLines(mp, L){
 function finBindEditors(box){
   box.querySelectorAll('[data-fin-lc]').forEach(b=> b.addEventListener('click', (e)=>{ e.stopPropagation(); openLooseSheet(); }));
   box.querySelectorAll('[data-fin-cat]:not([data-fin-lc])').forEach(b=> b.addEventListener('click', (e)=>{ e.stopPropagation(); spendFilter = b.dataset.finCat; finTab = 'spend'; finOpenItem = null; renderBudget(); SC.scrollTo(0, 0); }));
-  box.querySelectorAll('[data-fin-recur]').forEach(b=> b.addEventListener('click', (e)=>{ e.stopPropagation(); openRecurSheet(b.dataset.finRecur); }));
+  box.querySelectorAll('[data-fin-recur]').forEach(b=> b.addEventListener('click', (e)=>{ e.stopPropagation(); if(b.dataset.finRecur === 'dd' && b.closest('.fm-cols')){ spendFilter = 'bills'; spendMonth = finCurKey(); finTab = 'spend'; finOpenItem = null; renderBudget(); SC.scrollTo(0, 0); return; } openRecurSheet(b.dataset.finRecur); }));
   box.querySelectorAll('[data-fin-budgets]').forEach(b=> b.addEventListener('click', (e)=>{ e.stopPropagation(); openBudgetSheet(); }));
 }
 // ---- small editors in a pop-up: bills, income and budgets ----
@@ -7470,7 +7506,7 @@ function finLedgerItems(){
   finIn.forEach(i=>{ if(i.date) rows.push({k:'in', id:i.id, date:i.date, time:i.time || '', amt:i.amount, title:i.desc || 'Money in', i}); });
   finOwed.forEach(o=> o.people.forEach(pp=>{ if(pp.paid && pp.paidDate) rows.push({k:'repay', id:'rp:'+o.id+':'+pp.name, date:pp.paidDate, time:'', amt:pp.share, title:pp.name+' paid back', o, p:pp}); }));
   const first = rows.reduce((m, r)=> r.date < m ? r.date : m, today), a = finSettings.acct;
-  const startYm = (a && a.date && a.date < first ? a.date : first).slice(0,7), endD = addDays(today, 14);
+  const startYm = (a && a.date && a.date < first ? a.date : first).slice(0,7), pEnd = finPeriod(finCurKey()).end, endD = pEnd > addDays(today, 14) ? pEnd : addDays(today, 14);       // everything still due this period, so the list adds up to the totals
   const months = finMonthsFrom(startYm, endD.slice(0,7));
   finIncome.forEach(it=> months.forEach(ym=> finOccCal(it, ym).forEach(d=>{ if(d <= endD) rows.push({k:'sched', id:'i:'+it.id+':'+d, date:d, time:'', amt:it.amount, title:it.name, up:d > today, it, inc:true}); })));
   finDD.forEach(it=> months.forEach(ym=> finOccCal(it, ym).forEach(d=>{ if(d <= endD) rows.push({k:'sched', id:'b:'+it.id+':'+d, date:d, time:'', amt:-it.amount, title:it.name, up:d > today || !finDDPaid(it, d), pend:d <= today && !finDDPaid(it, d), it, inc:false}); })));
@@ -7488,7 +7524,7 @@ function finLedgerRowEl(r, oth){
   }else if(r.k === 'repay'){
     html = '<div class="lg-row tap" data-lg-repay="'+escapeHtml(r.id)+'"><span class="lg-d">'+day+'</span><div class="lg-m"><div class="lg-t">'+escapeHtml(r.title)+'</div><div class="lg-s">Paid back</div></div><div class="lg-r">'+amt(false, Math.abs(r.amt))+'</div></div>';
   }else if(r.k === 'in'){
-    html = '<div class="lg-row tap" data-lg-in="'+r.id+'"><span class="lg-d">'+day+'</span><div class="lg-m"><div class="lg-t">'+escapeHtml(r.title)+'</div><div class="lg-s">Money in'+(r.time ? '\u2003'+r.time : '')+'</div></div><div class="lg-r">'+amt(false, Math.abs(r.amt))+'</div></div>';
+    html = '<div class="lg-row tap" data-lg-in="'+r.id+'"><span class="lg-d">'+day+'</span><div class="lg-m"><div class="lg-t">'+escapeHtml(r.title)+'</div><div class="lg-s">Money in'+(r.i && r.i.cat && spendCatById(r.i.cat) ? ' \u00b7 off '+escapeHtml(spendCatById(r.i.cat).name) : '')+(r.time ? '\u2003'+r.time : '')+'</div></div><div class="lg-r">'+amt(false, Math.abs(r.amt))+'</div></div>';
   }else{
     html = '<div class="lg-row tap'+(r.up ? ' up' : '')+'" data-lg-sched="'+escapeHtml(r.id)+'"><span class="lg-d">'+day+'</span><div class="lg-m"><div class="lg-t">'+escapeHtml(r.title)+'</div><div class="lg-s">'+(r.inc ? 'Income' : (r.inv ? 'Investment' : 'Bill'))+(r.pend ? ', tick when paid' : (r.up ? ', due' : ''))+'</div></div><div class="lg-r">'+amt(!r.inc, Math.abs(r.amt))+'</div></div>';
   }
@@ -7503,7 +7539,7 @@ function renderLedger(){
   const body = document.getElementById('lgBody'); if(!body) return;
   const q = finLedgerQ.trim().toLowerCase(), oth = finOthersMap(), ym = spendMonth || finCurKey();
   let rows = finLedgerItems().filter(r=> finKeyOf(r.date) === ym);
-  if(spendFilter) rows = rows.filter(r=> r.k === 'txn' && (r.t.cat || '_') === spendFilter);
+  if(spendFilter) rows = rows.filter(r=> (r.k === 'txn' && (r.t.cat || '_') === spendFilter) || (spendFilter === 'bills' && r.k === 'sched' && !r.inc && !r.inv) || (r.k === 'in' && r.i && r.i.cat === spendFilter));
   if(finLedgerFilter === 'in') rows = rows.filter(r=> r.amt > 0); else if(finLedgerFilter === 'out') rows = rows.filter(r=> r.amt < 0);
   const all = rows.length;
   if(q) rows = rows.filter(r=> (r.title+' '+(r.k === 'txn' ? (spendCatById(r.t.cat) || {name:''}).name : (r.k === 'in' ? 'money in' : (r.k === 'repay' ? 'paid back' : (r.inc ? 'income' : (r.inv ? 'investment' : 'bill')))))+' '+Math.abs(r.amt).toFixed(2)+' '+shortDate(r.date)+' '+finMonthLabel(r.date.slice(0,7))).toLowerCase().indexOf(q) > -1);
@@ -7524,11 +7560,12 @@ function finOpenInSheet(id){
   body.innerHTML = '<label class="ff"><span>Amount (\u00a3)</span><input type="number" inputmode="decimal" step="0.01" id="inAmt" value="'+i.amount+'"></label>'+
     '<label class="ff"><span>From</span><input type="text" id="inDesc" value="'+escapeHtml(i.desc || '')+'" autocomplete="off"></label>'+
     '<label class="ff"><span>Date</span><input type="date" id="inDate" value="'+i.date+'"></label>'+
+    '<label class="ff"><span>What it is for</span><select id="inCat"><option value="">Extra money (adds to Loose change)</option>'+spendCatList().filter(c=> finCreditable(c.id)).map(c=> '<option value="'+escapeHtml(c.id)+'"'+(i.cat === c.id ? ' selected' : '')+'>Takes it off '+escapeHtml(c.name)+'</option>').join('')+'</select></label>'+
     '<div class="fin-edit-row" style="margin-top:12px;"><button type="button" class="btn small" id="inSave">Save</button><button type="button" class="btn danger small" id="inDel">Delete</button></div>';
   document.getElementById('inSave').addEventListener('click', async ()=>{
     const v = parseFloat(document.getElementById('inAmt').value), d = document.getElementById('inDate').value;
     if(!(v > 0) || !d){ showToast('Enter an amount and a date.'); return; }
-    i.amount = finR2(v); i.desc = document.getElementById('inDesc').value.trim() || 'Money in'; i.date = d;
+    i.amount = finR2(v); i.desc = document.getElementById('inDesc').value.trim() || 'Money in'; i.date = d; const ic = document.getElementById('inCat').value; if(finCreditable(ic)) i.cat = ic; else delete i.cat;
     await saveKey('fin-in', finIn); closeSheet(); renderBudget(); showToast('Saved.');
   });
   let armed = false, timer = null; const del = document.getElementById('inDel');
@@ -7615,10 +7652,11 @@ function renderFinSpend(box){
     '<div class="la-r2"><b class="la-bal">'+(acctNow ? amt(acctNow.value) : '\u2014')+'</b><span class="la-io"><span>In <b>'+whole(mpNow.incomeSoFar)+'</b></span><span>Out <b>'+whole(mpNow.spentAll)+'</b></span><span class="la-lc" data-open-lc style="cursor:pointer;">Loose change <b>'+(lcSt.hide ? '\u2014' : (lcAvail < 0 ? '\u2212' : '')+whole(lcAvail))+'</b></span></span></div>'+
     (ym !== finCurKey() ? '<div class="la-m">'+finPeriodLabel(ym)+'</div>' : '')+(acctNow ? '' : '<div class="stat-sub" style="margin:4px 0 0;">Type what the account shows; payments then keep it up to date.</div>')+'</div>';
   h += accountHtml+'<div class="card sp-addcard"><div class="sp-add1"><div class="seg sp-dir"><button type="button" data-sp-dir="out" class="sel-home" title="Money out" aria-label="Money out">\u2212</button><button type="button" data-sp-dir="in" title="Money in" aria-label="Money in">+</button></div><input type="text" id="spAmt" inputmode="decimal" placeholder="\u00a3" aria-label="Amount"><select hidden id="spPlace" aria-label="Where"></select><button type="button" class="btn small" id="spAddBtn">Add</button></div>'+
-    '<input type="text" id="spMer" placeholder="Where?" autocomplete="off" style="width:100%;margin-top:6px;"></div>';
+    '<input type="text" id="spMer" placeholder="Where?" autocomplete="off" style="width:100%;margin-top:6px;">'+
+    '<select id="spCredit" aria-label="What the money is for" hidden style="width:100%;margin-top:6px;"></select></div>';
   const ledgerCardHtml = '<div class="card" id="lgCard"><div class="sp-month" style="margin-bottom:6px;"><button type="button" class="chip-btn" data-sp-m="-1" aria-label="Earlier month">\u2039</button><b>'+label+'</b><button type="button" class="chip-btn" data-sp-m="1" aria-label="Later month">\u203a</button></div>'+
     '<div class="lg-tot"><span id="lgTot"></span><span class="stat-sub" id="lgSum" style="margin:0;"></span></div>'+
-    (spendFilter ? '<div style="margin:0 0 6px;"><span class="chip-btn active" data-sp-filter-clear style="cursor:pointer;">'+escapeHtml((spendCatById(spendFilter) || {name:'To sort'}).name)+' \u00d7</span></div>' : '')+
+    (spendFilter ? '<div style="margin:0 0 6px;"><span class="chip-btn active" data-sp-filter-clear style="cursor:pointer;">'+escapeHtml((spendCatById(spendFilter) || {name:'To sort'}).name)+' \u00d7</span>'+(spendFilter === 'bills' ? '<button type="button" class="fm-link" data-fin-recur="dd">Edit bills</button>' : '')+'</div>' : '')+
     '<input type="search" id="lgSearch" class="ls-search" placeholder="Search a shop, amount or date" autocomplete="off" autocapitalize="none" value="'+escapeHtml(finLedgerQ)+'">'+
     '<div class="chip-row" id="lgFilters" style="margin-bottom:2px;"><button type="button" class="chip-btn" data-lg-f="all">All</button><button type="button" class="chip-btn" data-lg-f="in">Money in</button><button type="button" class="chip-btn" data-lg-f="out">Money out</button></div>'+
     '<div id="lgBody"></div></div>';
@@ -7642,6 +7680,7 @@ function renderFinSpend(box){
     const list = spendDir === 'in' ? topIn : top;
     sel.innerHTML = list.map(x=> '<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join('')+'<option value="__else">'+(spendDir === 'in' ? 'Search or type who it\u2019s from\u2026' : 'Search all places\u2026')+'</option>';
     mer.placeholder = spendDir === 'in' ? 'From?' : 'Where?';
+    const cr = document.getElementById('spCredit'); if(cr){ cr.hidden = spendDir !== 'in'; cr.innerHTML = '<option value="">Extra money (adds to Loose change)</option>'+spendCatList().filter(c=> finCreditable(c.id)).map(c=> '<option value="'+escapeHtml(c.id)+'">Takes it off '+escapeHtml(c.name)+'</option>').join(''); }
     const showText = ()=>{ mer.hidden = sel.value !== '__else'; if(!mer.hidden){ mer.focus(); } spSuggestInit(spendDir); };
     sel.value = '__else'; mer.hidden = false;
     spSuggestInit(spendDir);
@@ -7664,7 +7703,7 @@ function renderFinSpend(box){
   const add = async ()=>{
     const a = spendParseAmount(document.getElementById('spAmt').value), pl = document.getElementById('spPlace'), typed = document.getElementById('spMer').value.trim(), m = typed || (pl && pl.value !== '__else' ? pl.value : '');
     if(!a){ showToast('Enter the amount.'); return; }
-    if(spendDir === 'in'){ finIn.push({id:spendNewId('in'), date:todayStr(), time:nowHM(), amount:a, desc:m || 'Money in'}); await saveKey('fin-in', finIn); showToast('Money in added.'); }
+    if(spendDir === 'in'){ const cr = document.getElementById('spCredit'), cv = cr && finCreditable(cr.value) ? cr.value : null; finIn.push(Object.assign({id:spendNewId('in'), date:todayStr(), time:nowHM(), amount:a, desc:m || 'Money in'}, cv ? {cat:cv} : {})); await saveKey('fin-in', finIn); showToast(cv ? 'Added to '+(spendCatById(cv) || {name:'that budget'}).name+'.' : 'Money in added.'); }
     else{ spendTxns.push({id:spendNewId('m'), date:todayStr(), time:nowHM(), amount:a, merchant:m || 'Cash', card:'', src:'manual', cat:spendGuess(m || '')});
     await saveKey('spend-txns', spendTxns); }
     spendMonth = finCurKey();
